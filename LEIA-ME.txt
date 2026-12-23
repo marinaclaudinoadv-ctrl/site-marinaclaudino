@@ -1,0 +1,34 @@
+GUIA RAPIDO: SITE COM BLOG AUTOMATICO (MARINA CLAUDINO)
+
+Este pacote esta pronto para subir no GitHub e conectar ao Netlify (hospedagem gratuita).
+Todos os dias as 09:00 (horario de Vilhena), o robo gera um artigo informativo novo,
+publica no blog, atualiza o sitemap.xml e salva a legenda pronta para o LinkedIn
+em linkedin/ultimo-post.txt.
+
+PASSO 1: SUBIR NO GITHUB
+1. Crie uma conta gratuita em github.com (se ainda nao tiver).
+2. Clique em "New repository", de o nome "marinaclaudinoadv" e clique em "Create repository".
+3. Extraia este ZIP no computador e envie todos os arquivos e pastas para o repositorio
+   (inclusive a pasta oculta .github, a pasta scripts e a pasta blog).
+
+PASSO 2: ATIVAR A CHAVE GRATUITA DO GEMINI
+1. Acesse aistudio.google.com, clique em "Get API key" e gere sua chave gratuita.
+2. No seu repositorio do GitHub, entre em: Settings -> Secrets and variables -> Actions.
+3. Clique em "New repository secret".
+4. Em Name, digite exatamente: GEMINI_API_KEY
+5. Em Secret, cole sua chave e salve.
+
+PASSO 3: CONECTAR AO NETLIFY
+1. No painel do Netlify, clique em "Add new site" -> "Import an existing project" -> GitHub.
+2. Escolha o repositorio "marinaclaudinoadv" e clique em "Deploy site".
+3. Deixe o campo "Build command" em branco e "Publish directory" como "." (ou em branco).
+4. Conecte seu dominio marinaclaudinoadv.com.br em "Domain management".
+
+COMO TESTAR COM 1 CLIQUE
+1. No GitHub, abra a aba "Actions".
+2. Clique em "Publicacao diaria do blog" -> "Run workflow".
+3. Em poucos segundos, o primeiro artigo automatico aparece no site e em linkedin/ultimo-post.txt.
+
+IMPORTANTE
+Se a chave GEMINI_API_KEY ainda nao estiver cadastrada, o site continua funcionando
+normalmente sem erros e sem quebrar nenhuma pagina.
