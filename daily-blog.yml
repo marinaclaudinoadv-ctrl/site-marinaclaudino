@@ -1,0 +1,39 @@
+name: Publicacao diaria do blog
+
+on:
+  schedule:
+    # 09:00 em Vilhena/RO (UTC-4) todos os dias
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Gerar artigo diario do blog
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/auto_blog.py
+
+      - name: Salvar novo artigo no repositorio
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add blog/ sitemap.xml linkedin/
+            git commit -m "Novo artigo automatico do blog"
+            git push
+          else
+            echo "Nenhuma alteracao nova hoje."
+          fi
