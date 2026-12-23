@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Obrigado | Marina Claudino</title>
+  <meta name="description" content="Redirecionamento para o WhatsApp da Dra. Marina Claudino." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;600&display=swap" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; color: #131b33; font-family: 'Inter', system-ui, sans-serif; padding: 1.5rem;
+    }
+    .card { max-width: 28rem; text-align: center; }
+    .icon-wrap {
+      width: 4rem; height: 4rem; border-radius: 9999px; background: rgba(37, 211, 102, 0.10);
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: #25D366;
+    }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.875rem; margin-bottom: 0.75rem; }
+    p { color: #5b6275; font-size: 1rem; line-height: 1.6; margin-bottom: 2rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 1rem 2rem; border-radius: 9999px; background: #25D366; color: #ffffff;
+      font-weight: 600; text-decoration: none; transition: background-color 0.2s ease;
+    }
+    .btn:hover { background: #128C7E; }
+    .hint { font-size: 0.75rem; color: #5b6275; margin-top: 1.5rem; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon-wrap">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    </div>
+    <h1>Obrigado pelo contato</h1>
+    <p>Você será redirecionado para o WhatsApp em instantes...</p>
+    <a id="wa-link" class="btn" href="https://wa.me/556999217591?text=Ol%C3%A1%2C%20vim%20pelo%20an%C3%BAncio%20do%20Instagram%20e%20quero%20saber%20mais%20dos%20meus%20direitos">
+      Falar no WhatsApp
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <p class="hint">Se não redirecionar automaticamente, clique no botão acima.</p>
+  </div>
+  <script>
+    setTimeout(function () {
+      window.location.href = document.getElementById('wa-link').href;
+    }, 800);
+  </script>
+</body>
+</html>
