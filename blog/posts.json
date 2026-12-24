@@ -1,8 +1,26 @@
 {
   "site": "https://marinaclaudinoadv.com.br",
   "author": "Marina Claudino (OAB/RO 11.938)",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "posts": [
+    {
+      "slug": "ameacas-ao-stf-e-protecao-constitucional",
+      "url": "https://marinaclaudinoadv.com.br/blog/ameacas-ao-stf-e-protecao-constitucional.html",
+      "title": "Ameaças ao STF e a Proteção Constitucional da Justiça",
+      "excerpt": "Entenda como a legislação brasileira protege a independência do Poder Judiciário e o Estado Democrático de Direito diante de ameaças institucionais.",
+      "category": "Direito Trabalhista",
+      "datePublished": "2026-12-24",
+      "dateDisplay": "24 de dezembro de 2026",
+      "readTime": "4 min de leitura",
+      "keywords": [
+        "STF",
+        "democracia",
+        "Poder Judiciário",
+        "Constituição Federal",
+        "advogada Vilhena RO"
+      ],
+      "source_url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fachin-ameacas-membros-do-stf-afrontam-independencia-do-judiciario"
+    },
     {
       "slug": "assalto-trabalho-responsabilidade-empresa",
       "url": "https://marinaclaudinoadv.com.br/blog/assalto-trabalho-responsabilidade-empresa.html",
