@@ -1,8 +1,27 @@
 {
   "site": "https://marinaclaudinoadv.com.br",
   "author": "Marina Claudino (OAB/RO 11.938)",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "posts": [
+    {
+      "slug": "pgr-pede-fachin-retome-relatoria-caso-master",
+      "url": "https://marinaclaudinoadv.com.br/blog/pgr-pede-fachin-retome-relatoria-caso-master.html",
+      "title": "PGR pede que ministro Fachin retome relatoria do caso Master",
+      "excerpt": "Procurador-geral da República solicita que ministro Edson Fachin reassuma supervisão de investigações do caso Master para evitar decisões conflitantes no recesso.",
+      "category": "Direito Trabalhista",
+      "datePublished": "2026-12-25",
+      "dateDisplay": "25 de dezembro de 2026",
+      "readTime": "4 min de leitura",
+      "keywords": [
+        "caso master",
+        "stf",
+        "pgr",
+        "edson fachin",
+        "andre mendonca",
+        "advogada vilhena ro"
+      ],
+      "source_url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/pgr-pede-que-fachin-reassuma-relatoria-do-caso-master"
+    },
     {
       "slug": "ameacas-ao-stf-e-protecao-constitucional",
       "url": "https://marinaclaudinoadv.com.br/blog/ameacas-ao-stf-e-protecao-constitucional.html",
