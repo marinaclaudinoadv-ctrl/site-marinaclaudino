@@ -1,30 +1,59 @@
 name: Publicacao diaria do blog
 
+# O GitHub costuma iniciar tarefas agendadas com atraso (aqui, cerca de 45 minutos).
+# Por isso a execucao principal comeca cedo, espera ate 08:52 e publica as 09:00 de
+# Vilhena/RO (UTC-4). As outras duas sao reservas: so publicam se o artigo do dia
+# ainda nao tiver saido.
 on:
   schedule:
-    # 09:00 em Vilhena/RO (UTC-4) todos os dias
-    - cron: '0 13 * * *'
+    - cron: '23 11 * * *' # 07:23 em Vilhena (principal)
+    - cron: '47 12 * * *' # 08:47 em Vilhena (reserva)
+    - cron: '11 14 * * *' # 10:11 em Vilhena (reserva)
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: publicacao-do-blog
+  cancel-in-progress: false
+
 jobs:
   publish-article:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TZ: America/Porto_Velho
     steps:
       - name: Baixar repositorio
         uses: actions/checkout@v4
+        with:
+          # Sempre a versao mais nova: uma reserva que ficou na fila precisa enxergar
+          # o artigo que a execucao principal acabou de publicar.
+          ref: ${{ github.ref_name }}
 
       - name: Configurar Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
+      - name: Esperar ate 08:52 para usar as noticias mais recentes
+        if: github.event_name == 'schedule'
+        run: |
+          falta=$(( $(date -d 'today 08:52' +%s) - $(date +%s) ))
+          if [ "$falta" -gt 0 ]; then echo "Aguardando ${falta}s"; sleep "$falta"; fi
+
       - name: Gerar artigo diario do blog
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/auto_blog.py
+          FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: python -B scripts/auto_blog.py
+
+      - name: Esperar ate 08:59 para publicar as 09:00
+        if: github.event_name == 'schedule'
+        run: |
+          falta=$(( $(date -d 'today 08:59' +%s) - $(date +%s) ))
+          if [ "$falta" -gt 0 ]; then echo "Aguardando ${falta}s"; sleep "$falta"; fi
 
       - name: Salvar novo artigo no repositorio
         run: |
@@ -33,6 +62,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add blog/ sitemap.xml linkedin/
             git commit -m "Novo artigo automatico do blog"
+            git pull --rebase
             git push
           else
             echo "Nenhuma alteracao nova hoje."

@@ -30,5 +30,5 @@ COMO TESTAR COM 1 CLIQUE
 3. Em poucos segundos, o primeiro artigo automatico aparece no site e em linkedin/ultimo-post.txt.
 
 IMPORTANTE
-Se a chave GEMINI_API_KEY ainda nao estiver cadastrada, o site continua funcionando
-normalmente sem erros e sem quebrar nenhuma pagina.
+Se a chave GEMINI_API_KEY faltar ou nenhum artigo passar na conferencia automatica, o site
+continua funcionando normalmente e o GitHub avisa por e-mail que a publicacao do dia falhou.
