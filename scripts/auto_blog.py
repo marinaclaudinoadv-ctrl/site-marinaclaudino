@@ -56,7 +56,8 @@ MODELS = [
     ).split(",")
     if m.strip()
 ]
-# Modelos menores: so entram depois de duas voltas sem sucesso nos principais.
+# Modelos menores, que escrevem pior: so entram se os principais falharem duas vezes E nao
+# houver artigo pronto no estoque.
 FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 
 # Vilhena/RO (UTC-4, sem horario de verao)
@@ -811,7 +812,7 @@ VERIFIED_NOTES = """
 - CLT: arts. 2º e 3º (vínculo), 59 (horas extras), 71 (intervalo), 74 (controle de ponto), 189 a 195 (insalubridade e periculosidade), 223-A a 223-G (dano extrapatrimonial), 391-A e 394-A (gestante), 457 (remuneração), 461 (equiparação), 468 (alteração do contrato), 477 (verbas rescisórias), 482 (justa causa), 483 (rescisão indireta), 500 (pedido de demissão de empregado estável, com assistência), 611-A e 611-B (negociação coletiva), 791-A (honorários), 818 (ônus da prova).
 - Leis: 8.213/1991 (benefícios do INSS; art. 118, estabilidade após acidente), 8.212/1991 (custeio), 8.036/1990 (FGTS), 8.742/1993 (LOAS/BPC), 9.029/1995 (práticas discriminatórias), 12.506/2011 (aviso-prévio proporcional), 6.019/1974 (temporário e terceirização), Lei Complementar 150/2015 (doméstico), Emenda Constitucional 103/2019 (reforma da previdência), 8.078/1990 (CDC), Código Civil, CPC.
 - Súmulas do TST: 212 (ônus da prova do término do contrato), 244 (gestante), 378 (estabilidade acidentária), 443 (dispensa discriminatória, doença grave), 448 (insalubridade).
-- INSS: a qualidade de segurado também se mantém no período de graça (art. 15 da Lei 8.213/1991), portanto NÃO diga que é preciso estar com as contribuições em dia. A ação judicial exige pedido prévio ao INSS, mas NÃO exige esgotar os recursos administrativos (Tema 350 do STF). A data de início do pagamento depende do caso e das provas: não prometa retroativos.
+- INSS: a qualidade de segurado também se mantém no período de graça (art. 15 da Lei 8.213/1991), portanto NÃO diga que é preciso estar com as contribuições em dia. A ação judicial exige pedido prévio ao INSS, mas NÃO exige esgotar os recursos administrativos (Tema 350 do STF). A data de início do pagamento depende do caso e das provas: não prometa retroativos. O perito do juiz é médico de confiança do juízo e nem sempre é especialista na doença: não afirme que será.
 - Temas do STF: 350 (prévio requerimento ao INSS), 497 (estabilidade da gestante), 542 (gestante com contrato por prazo determinado na administração pública), 932 (responsabilidade objetiva em atividade de risco), 1046 (negociado sobre o legislado).
 """
 
@@ -945,7 +946,8 @@ def gemini_json(api_key: str, system: str, contents: list[dict]) -> dict:
         }
     ).encode("utf-8")
     last_error: Exception | None = None
-    for model in MODELS + MODELS + FALLBACK_MODELS + FALLBACK_MODELS:
+    backup = [] if load_reserve() or "--estoque" in sys.argv else FALLBACK_MODELS * 2
+    for model in MODELS * 2 + backup:
         if model in EXHAUSTED:
             continue
         if time.monotonic() - STARTED_AT > TIME_BUDGET:
@@ -973,7 +975,8 @@ def gemini_json(api_key: str, system: str, contents: list[dict]) -> dict:
             detail = exc.read().decode("utf-8", errors="ignore")
             last_error = RuntimeError(f"{model}: HTTP {exc.code}")
             if exc.code == 429 and re.search(r"PerDay", detail):
-                log(f"  {model}: cota do dia esgotada.")
+                limit = re.search(r'"quotaValue": "(\d+)"', detail)
+                log(f"  {model}: cota do dia esgotada (limite: {limit.group(1) if limit else '?'} chamadas).")
                 EXHAUSTED.add(model)
             elif exc.code == 429:
                 log(f"  {model}: limite por minuto atingido.")
