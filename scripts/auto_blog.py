@@ -151,7 +151,7 @@ def _guide(area: str, title: str, search: str, snippet: str, url: str = "") -> d
 EVERGREEN_TOPICS = [
     _guide(PREVIDENCIARIO, "INSS negou meu auxílio-doença: o que fazer e quais são os prazos",
         "INSS auxílio por incapacidade temporária negado reanálise recurso",
-        "O nome atual é auxílio por incapacidade temporária. Se a negativa ocorreu na análise documental (Atestmed), a Portaria Conjunta MPS/INSS nº 54/2026 permite, desde 6 de novembro de 2026, pedir segunda análise em até 10 dias da ciência, com novos documentos. O recurso ao Conselho de Recursos da Previdência Social é de 30 dias da ciência da negativa e, havendo reanálise, da comunicação do novo resultado. Também é possível discutir o caso na Justiça, onde costuma haver perícia por médico nomeado pelo juiz. Motivos comuns de negativa: atestado incompleto, falta de qualidade de segurado, falta de carência e incapacidade não reconhecida. O atestado deve ser legível, com data, identificação do profissional, diagnóstico ou CID e tempo estimado de afastamento."),
+        "O nome atual é auxílio por incapacidade temporária. Se a negativa ocorreu na análise documental (Atestmed), a Portaria Conjunta MPS/INSS nº 54/2026 permite, desde 6 de novembro de 2026, pedir segunda análise em até 10 dias da ciência, com novos documentos. O recurso ao Conselho de Recursos da Previdência Social é de 30 dias da ciência da negativa e, havendo reanálise, da comunicação do novo resultado. Também é possível discutir o caso na Justiça, onde costuma haver perícia por médico nomeado pelo juiz. Motivos comuns de negativa: atestado incompleto, falta de qualidade de segurado, falta de carência e incapacidade não reconhecida. O atestado deve ser legível, com data, identificação do profissional, diagnóstico ou CID e tempo estimado de afastamento. Carência de 12 contribuições, dispensada em acidente e em doenças graves previstas em lei. Apresentar o recurso antes de pedir a reanálise pode fechar a porta da reanálise."),
     _guide(TRABALHO, "Fui demitida grávida: quais são os meus direitos e o que fazer primeiro",
         "gestante demitida estabilidade TST indenização",
         "ADCT, art. 10, II, b: estabilidade da confirmação da gravidez até cinco meses após o parto. Súmula 244 do TST: o desconhecimento da gravidez pelo empregador não afasta o direito, que alcança também o contrato de experiência. Tema 497 do STF: basta que a gravidez seja anterior à dispensa sem justa causa. Consequência: reintegração ou indenização do período. No pedido de demissão, o Tema 55 dos recursos repetitivos do TST condiciona a validade à assistência do sindicato ou da autoridade competente (art. 500 da CLT). Prazo para a ação: dois anos após o fim do contrato. Não trate do contrato temporário da Lei 6.019."),
@@ -164,7 +164,7 @@ EVERGREEN_TOPICS = [
         "Art. 483 da CLT: falta grave do empregador, como não recolhimento do FGTS, atrasos reiterados de salário, assédio moral, exigência de serviço alheio ao contrato e risco à saúde. Efeitos iguais aos da dispensa sem justa causa: aviso-prévio, férias, 13º, multa de 40% do FGTS, saque e seguro-desemprego, se cumpridos os requisitos. Depende de reconhecimento pela Justiça se a empresa não concordar. Se o pedido for rejeitado, o risco é o desligamento ser tratado como pedido de demissão, por isso as provas devem ser avaliadas antes."),
     _guide(PREVIDENCIARIO, "Salário-maternidade para autônoma, MEI e desempregada: quem tem direito",
         "salário-maternidade MEI autônoma desempregada INSS sem carência",
-        "Lei 8.213/1991, arts. 71 a 73: 120 dias. O STF, na ADI 2.110, afastou a exigência de dez contribuições para contribuinte individual, facultativa e MEI, e o INSS aplica a regra pela Instrução Normativa 188/2025. É preciso ter qualidade de segurada na data do parto, adoção ou guarda. A desempregada pode receber durante o período de graça (art. 15). Para a segurada especial rural, tratar com cautela e recomendar comprovação da atividade rural. Contribuição em atraso pode não ser aceita para iniciar a filiação. Pedido pelo Meu INSS; se negado, recurso em 30 dias ou ação judicial. A orientação antiga de dez contribuições ainda aparece em alguns sites."),
+        "Lei 8.213/1991, arts. 71 a 73: 120 dias. O STF, na ADI 2.110, afastou a exigência de dez contribuições para contribuinte individual, facultativa e MEI, e o INSS aplica a regra pela Instrução Normativa 188/2025. É preciso ter qualidade de segurada na data do parto, adoção ou guarda. A desempregada pode receber durante o período de graça (art. 15). Para a segurada especial rural, tratar com cautela e recomendar comprovação da atividade rural. Contribuição em atraso pode não ser aceita para iniciar a filiação. Pedido pelo Meu INSS; se negado, recurso em 30 dias ou ação judicial. A orientação antiga de dez contribuições ainda aparece em alguns sites. ATENÇÃO: o STF reconheceu a repercussão geral no Tema 1.502, ainda sem julgamento de mérito, para decidir se vale a contribuição única feita pouco antes do parto por quem estava há anos sem contribuir. Explique que, nessa situação, o direito está em discussão e pode ser negado."),
     _guide(TRABALHO, "Justa causa: quando é válida e como contestar uma demissão injusta",
         "justa causa revertida Justiça do Trabalho",
         "Art. 482 da CLT traz as hipóteses. Cabe ao empregador provar a falta. A punição deve ser proporcional, aplicada logo após o conhecimento do fato e sem dupla punição pelo mesmo motivo; faltas leves costumam exigir advertência e suspensão antes. Na justa causa o trabalhador recebe saldo de salário e férias vencidas com um terço, e perde aviso-prévio, 13º proporcional, multa e saque do FGTS e seguro-desemprego. Revertida na Justiça, são devidas as verbas da dispensa sem justa causa. Prazo de dois anos após o fim do contrato."),
@@ -786,7 +786,7 @@ VERIFIED_LAWS = {
     "13105", "13709", "9029", "12506", "605", "4090", "7998", "103", "141", "3048", "205",
 }
 VERIFIED_SUMULAS = {"212", "244", "378", "443", "448"}
-VERIFIED_TEMAS = {"497", "542", "932", "1046"}
+VERIFIED_TEMAS = {"350", "497", "542", "932", "1046"}
 
 VERIFIED_NOTES = """
 - Constituição Federal: art. 5º (direitos fundamentais), art. 7º (direitos dos trabalhadores), art. 114 (competência da Justiça do Trabalho), arts. 201 e 203 (previdência e assistência); ADCT, art. 10, II, b (estabilidade da gestante).
@@ -794,7 +794,8 @@ VERIFIED_NOTES = """
 - CLT: arts. 2º e 3º (vínculo), 59 (horas extras), 71 (intervalo), 74 (controle de ponto), 189 a 195 (insalubridade e periculosidade), 223-A a 223-G (dano extrapatrimonial), 391-A e 394-A (gestante), 457 (remuneração), 461 (equiparação), 468 (alteração do contrato), 477 (verbas rescisórias), 482 (justa causa), 483 (rescisão indireta), 500 (pedido de demissão de empregado estável, com assistência), 611-A e 611-B (negociação coletiva), 791-A (honorários), 818 (ônus da prova).
 - Leis: 8.213/1991 (benefícios do INSS; art. 118, estabilidade após acidente), 8.212/1991 (custeio), 8.036/1990 (FGTS), 8.742/1993 (LOAS/BPC), 9.029/1995 (práticas discriminatórias), 12.506/2011 (aviso-prévio proporcional), 6.019/1974 (temporário e terceirização), Lei Complementar 150/2015 (doméstico), Emenda Constitucional 103/2019 (reforma da previdência), 8.078/1990 (CDC), Código Civil, CPC.
 - Súmulas do TST: 212 (ônus da prova do término do contrato), 244 (gestante), 378 (estabilidade acidentária), 443 (dispensa discriminatória, doença grave), 448 (insalubridade).
-- Temas do STF: 497 (estabilidade da gestante), 542 (gestante com contrato por prazo determinado na administração pública), 932 (responsabilidade objetiva em atividade de risco), 1046 (negociado sobre o legislado).
+- INSS: a qualidade de segurado também se mantém no período de graça (art. 15 da Lei 8.213/1991), portanto NÃO diga que é preciso estar com as contribuições em dia. A ação judicial exige pedido prévio ao INSS, mas NÃO exige esgotar os recursos administrativos (Tema 350 do STF). A data de início do pagamento depende do caso e das provas: não prometa retroativos.
+- Temas do STF: 350 (prévio requerimento ao INSS), 497 (estabilidade da gestante), 542 (gestante com contrato por prazo determinado na administração pública), 932 (responsabilidade objetiva em atividade de risco), 1046 (negociado sobre o legislado).
 """
 
 OFFICIAL_LINKS = (
@@ -846,7 +847,7 @@ VERACIDADE (regra mais importante)
 - Reescreva tudo com palavras próprias. Não copie frases da notícia; no máximo uma citação curta entre aspas, com a indicação de quem disse.
 
 ÉTICA (Provimento 205/2021 da OAB)
-- Conteúdo informativo. Sem promessa de resultado, sem captação de clientela, sem sensacionalismo, sem menção a preço ou gratuidade.
+- Conteúdo informativo. Sem promessa de resultado, sem captação de clientela, sem sensacionalismo, sem menção a preço ou gratuidade. Não escreva que contratar advogado é indispensável, fundamental ou garante o direito; se couber, diga apenas que a análise dos documentos do caso ajuda a definir o caminho.
 
 FORMA
 - Não use travessões. Não use emojis nem colchetes.
@@ -1032,7 +1033,9 @@ def normalize_article(parsed: dict, candidate: dict) -> dict:
 
 def article_text(article: dict) -> str:
     faq = " ".join(f"{f['question']} {f['answer']}" for f in article["faq"])
-    body = re.sub(r"</(p|li|h2|h3|td|th)>", ". ", article["body_html"])
+    # Fecha a frase apenas quando o trecho ainda nao termina com pontuacao.
+    body = re.sub(r"(?<![.!?:;])</(p|li|h2|h3|td|th)>", ". ", article["body_html"])
+    body = re.sub(r"</(p|li|h2|h3|td|th)>", " ", body)
     return " ".join(
         [article["title"], article["excerpt"], " ".join(article["summary_bullets"]),
          strip_html(body), faq, " ".join(s["label"] for s in article["sources"]),

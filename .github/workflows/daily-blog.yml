@@ -1,7 +1,7 @@
 name: Publicacao diaria do blog
 
 # O GitHub costuma iniciar tarefas agendadas com atraso (aqui, cerca de 45 minutos).
-# Por isso a execucao principal comeca cedo, espera ate 08:52 e publica as 09:00 de
+# Por isso a execucao principal comeca cedo, espera ate 08:40 e publica as 09:00 de
 # Vilhena/RO (UTC-4). As outras duas sao reservas: so publicam se o artigo do dia
 # ainda nao tiver saido.
 on:
@@ -37,10 +37,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Esperar ate 08:52 para usar as noticias mais recentes
+      - name: Esperar ate 08:40 para usar as noticias mais recentes
         if: github.event_name == 'schedule'
         run: |
-          falta=$(( $(date -d 'today 08:52' +%s) - $(date +%s) ))
+          falta=$(( $(date -d 'today 08:40' +%s) - $(date +%s) ))
           if [ "$falta" -gt 0 ]; then echo "Aguardando ${falta}s"; sleep "$falta"; fi
 
       - name: Gerar artigo diario do blog
