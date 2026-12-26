@@ -682,24 +682,33 @@ OFFICIAL_LINKS = (
     (r"constituicao", "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"),
 )
 
-FORBIDDEN_PHRASES = (
+# Cliches de IA e juridiques que nao combinam com a escrita da autora.
+STYLE_PHRASES = (
     "no cenário atual", "em um mundo", "navegar pel", "mergulhe", "em suma", "é crucial",
-    "importa destacar", "consulta grátis", "consulta gratuita", "sem custo", "garanta já",
+    "importa destacar", "ou seja", "ditames", "calcad", "hígid", "sob o prisma", "sob a ótica",
+    "tutela jurisdicional", "extremamente", "plenamente configurad", "avanço jurisprudencial",
+    "torna-se indispensável", "alerta significativo", "patologia", "cuja inobservância", "acometid",
+)
+MAX_PARAGRAPH_WORDS = 85
+
+FORBIDDEN_PHRASES = (
+    "consulta grátis", "consulta gratuita", "sem custo", "garanta já",
     "última chance", "causa ganha", "indenização garantida", "garantimos",
 )
 
 SYSTEM_PROMPT = f"""Você escreve para o blog de {AUTHOR_FULL} ({OAB}), advogada trabalhista e previdenciária, com escritório em Vilhena/RO e atendimento online em todo o Brasil. O texto sai assinado por ela, na primeira pessoa do singular.
 
 COMO ELA ESCREVE
-- Explica o Direito para quem não é da área, com precisão técnica e calor humano, sem gírias e sem juridiquês gratuito.
+- Explica o Direito para quem não é da área, com precisão técnica e calor humano, sem gírias. Prefere a palavra simples: "doença" a "patologia", "saudável" a "hígido", "regras" a "ditames", "baseado" a "calcado", "provas" a "conjunto probatório". Quando um termo técnico é necessário, explica-o na mesma frase.
 - Frases elaboradas e encadeadas por conectivos variados (por essa razão, além disso, por outro lado, nesse sentido, igualmente, contudo, desse modo, tendo em vista que), porém nunca longas demais: um parágrafo jamais é uma frase só.
 - Nada de frases curtas e secas em sequência, nem de contraposições do tipo "não é X, é Y", que denunciam texto de IA.
-- Parágrafos de 3 a 5 frases. Poucos parênteses. Usa sinônimos para não repetir palavras e aberturas de frase.
+- Parágrafos curtos, de 2 a 4 frases e no máximo 70 palavras; se o assunto for maior, abra outro parágrafo. Frases de até 35 palavras. Poucos parênteses. Usa sinônimos para não repetir palavras e aberturas de frase.
 - Quando quer chamar atenção, prefere "cabe destacar", "cabe ressaltar" ou "insta ressaltar", no máximo uma vez cada. Não usa "importa destacar" nem "ou seja".
 - Destaca o ponto-chave de cada seção com <strong>.
 
 OPINIÃO DA AUTORA
 - O artigo termina com uma seção própria de opinião, em primeira pessoa ("a meu ver", "na minha avaliação", "entendo que"), que toma posição clara e fundamentada sobre o caso: se a decisão ou a regra foi acertada, qual o ponto forte, qual a ressalva e o que ela sinaliza para casos parecidos.
+- A opinião parte de um detalhe concreto da notícia (um percentual, uma prova, um argumento rejeitado, um prazo) e traz ao menos uma ressalva ou dúvida real da autora. Não serve elogio genérico ao tribunal, nem repetir o que a decisão já disse. Evite adjetivos grandiosos e superlativos.
 - A opinião é técnica, ponderada e respeitosa. Reconhece o argumento contrário mais forte. Nunca ataca juízes, partes, empresas ou partidos, e não faz comentário político-partidário.
 - Nunca invente experiências, clientes, processos ou conversas da autora.
 
@@ -740,7 +749,7 @@ def build_user_prompt(candidate: dict) -> str:
 ESTRUTURA DO "body_html" (5 a 7 seções <h2>, com títulos específicos do caso, e não genéricos):
 1. O que aconteceu, contado de forma clara, com menção ao veículo que noticiou.
 2. O que diz a lei e como os tribunais tratam a questão.
-3. Comparativo em <table> com <thead> e <tbody>, 3 colunas e 3 a 5 linhas, útil para o leitor se localizar.
+3. Comparativo em <table> com <thead> e <tbody>, 3 colunas e 3 a 5 linhas, que ajude o leitor a entender a própria situação (por exemplo: situação, o que a regra garante, como comprovar). Não repita a mesma informação em colunas diferentes.
 4. O que muda na prática, com atenção ao trabalhador ou segurado e também à empresa, quando couber.
 5. Cuidados e provas: <ul> ou <ol> com 4 a 5 itens concretos sobre documentos e providências.
 6. Última seção, obrigatoriamente <h2>{opinion}</h2>, com 2 a 3 parágrafos de opinião fundamentada.
@@ -754,13 +763,13 @@ Devolva apenas este JSON:
   "title": "título claro de 50 a 90 caracteres, sem sensacionalismo",
   "slug": "slug-sem-acentos",
   "excerpt": "subtítulo de 140 a 210 caracteres",
-  "meta_title": "até 60 caracteres | Marina Claudino",
+  "meta_title": "até 60 caracteres, terminando em | Marina Claudino",
   "meta_description": "140 a 160 caracteres",
-  "keywords": ["5 a 7 termos que as pessoas buscam no Google"],
+  "keywords": ["5 a 7 termos que as pessoas buscam no Google, com acentos"],
   "summary_bullets": ["3 a 5 pontos curtos e completos"],
   "body_html": "<h2>...</h2><p>...</p>",
   "faq": [{{"question": "dúvida real do leitor?", "answer": "resposta direta em 2 a 4 frases"}}],
-  "sources": [{{"label": "norma ou decisão citada no texto"}}],
+  "sources": [{{"label": "lei, súmula ou tema citado no texto (o veículo da notícia o site já inclui)"}}],
   "linkedin_caption": "legenda de 5 a 8 linhas em primeira pessoa, sóbria, com o ponto principal da opinião"
 }}
 O "faq" deve ter 4 ou 5 perguntas. "Direito do Trabalho" só pode ser usado quando o assunto central for relação de trabalho."""
@@ -877,7 +886,7 @@ def normalize_article(parsed: dict, candidate: dict) -> dict:
     article["sources"] = []
     for s in items("sources"):
         label = sanitize_no_dashes(strip_html(str(s.get("label", "") if isinstance(s, dict) else s)))
-        if label:
+        if label and plain(candidate["source"]) not in plain(label):
             article["sources"].append({"label": label, "url": official_link(label)})
     article["sources"] = article["sources"][:6]
     return article
@@ -949,7 +958,7 @@ def find_problems(article: dict, candidate: dict) -> list[str]:
     if re.search(r"\b44 horas", low) and "141" not in low and "44 horas" not in low_source:
         problems.append("Cita 44 horas semanais sem a mudança da Emenda Constitucional 141/2026.")
 
-    # Estilo e etica
+    # Etica
     for phrase in FORBIDDEN_PHRASES:
         if plain(phrase) in low:
             problems.append(f"Retire a expressão '{phrase}'.")
@@ -974,6 +983,23 @@ Não aponte questões de estilo, nem explicações gerais corretas que apenas co
 Responda somente com JSON: {"erros_graves": ["descrição objetiva do erro e da correção"]}. Lista vazia se não houver."""
 
 
+def style_problems(article: dict) -> list[str]:
+    """Ajustes de estilo. Pedem nova versao, mas sozinhos nao impedem a publicacao."""
+    problems = []
+    low = plain(article_text(article))
+    used = [p for p in STYLE_PHRASES if re.search(rf"\b{re.escape(plain(p))}", low)]
+    if used:
+        problems.append("Troque por palavras mais simples ou retire: " + ", ".join(f"'{p}'" for p in used) + ".")
+    paragraphs = [strip_html(p) for p in re.findall(r"<p>(.*?)</p>", article["body_html"], flags=re.DOTALL)]
+    long_ones = [p for p in paragraphs if len(p.split()) > MAX_PARAGRAPH_WORDS]
+    if long_ones:
+        starts = "; ".join("'" + " ".join(p.split()[:6]) + "...'" for p in long_ones)
+        problems.append(
+            f"Parágrafos longos demais. Divida em dois, com até 70 palavras cada, os que começam por: {starts}"
+        )
+    return problems
+
+
 def review_problems(api_key: str, article: dict, candidate: dict) -> list[str]:
     """Segunda leitura, por uma chamada independente da que redigiu o texto."""
     message = f"NOTÍCIA:\n{candidate['title']}\n{candidate['full_text']}\n\nARTIGO:\n{article_text(article)}"
@@ -992,6 +1018,8 @@ def write_article(api_key: str, candidate: dict) -> dict | None:
             return None
         article = normalize_article(parsed, candidate)
         problems = find_problems(article, candidate)
+        if round_number < MAX_ROUNDS:
+            problems += style_problems(article)
         if not problems:
             problems = review_problems(api_key, article, candidate)
         if not problems:
