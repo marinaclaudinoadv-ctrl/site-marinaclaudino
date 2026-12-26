@@ -47,7 +47,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
-        run: python -B scripts/auto_blog.py
+        run: python -B scripts/diag.py
 
       - name: Esperar ate 08:59 para publicar as 09:00
         if: github.event_name == 'schedule'
