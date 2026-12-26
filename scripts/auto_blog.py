@@ -129,8 +129,9 @@ TRUSTED_DOMAINS = (
 
 MAX_FETCHES = 15  # materias baixadas por execucao, no maximo
 MAX_CANDIDATES = 4  # pautas efetivamente redigidas por execucao, no maximo
-MAX_ROUNDS = 3  # versoes por pauta (a primeira e ate duas correcoes)
-RETRY_SECONDS = 20
+MAX_ROUNDS = 5  # versoes por pauta (a primeira e ate quatro correcoes)
+STYLE_ROUNDS = 2  # depois destas, so erro de fato, de lei ou de estrutura pede nova versao
+RETRY_SECONDS = 30
 
 # Guias praticos: respondem ao que a pessoa digita no Google quando ja tem o problema.
 # Saem nos dias de GUIDE_WEEKDAYS (e tambem se faltar noticia). Cada guia e usado uma vez,
@@ -944,7 +945,7 @@ def gemini_json(api_key: str, system: str, contents: list[dict]) -> dict:
                 log(f"  Resposta recebida de {model}.")
                 return parsed
             except urllib.error.HTTPError as exc:
-                detail = exc.read().decode("utf-8", errors="ignore")[:200].replace("\n", " ")
+                detail = exc.read().decode("utf-8", errors="ignore")[:600].replace("\n", " ")
                 last_error = RuntimeError(f"{model}: HTTP {exc.code} {detail}")
                 log(f"  {last_error}")
                 if exc.code not in (429, 500, 502, 503, 504):
@@ -1174,12 +1175,12 @@ def write_article(api_key: str, candidate: dict) -> dict | None:
             return None
         article = normalize_article(parsed, candidate)
         problems = find_problems(article, candidate)
-        if round_number < MAX_ROUNDS:
+        if round_number <= STYLE_ROUNDS:
             problems += style_problems(article)
         if not problems:
             serious, minor = review_problems(api_key, article, candidate)
-            # Na ultima versao, ajustes menores nao impedem a publicacao.
-            problems = serious + (minor if round_number < MAX_ROUNDS else [])
+            # Depois das primeiras versoes, ajustes menores nao impedem a publicacao.
+            problems = serious + (minor if round_number <= STYLE_ROUNDS else [])
         if not problems:
             return article
         log(f"  Versao {round_number} com pendencias: " + " | ".join(problems))
