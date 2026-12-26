@@ -43,6 +43,9 @@ jobs:
           falta=$(( $(date -d 'today 08:30' +%s) - $(date +%s) ))
           if [ "$falta" -gt 0 ]; then echo "Aguardando ${falta}s"; sleep "$falta"; fi
 
+      - name: Buscar o artigo que o Claude deixou pronto
+        run: git pull --rebase
+
       - name: Gerar artigo diario do blog
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -61,7 +64,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add blog/ sitemap.xml linkedin/
-            if [ -f scripts/reserva.json ]; then git add scripts/reserva.json; fi
+            git add -A scripts/
             git commit -m "Novo artigo automatico do blog"
             git pull --rebase
             git push

@@ -11,6 +11,10 @@ O que faz, nesta ordem:
    para correcao ou e descartado, e a pauta seguinte e tentada.
 4. Atualiza blog/<slug>.html, posts.json, index.html, sitemap.xml e linkedin/ultimo-post.txt.
 
+Quem escreve: toda manha uma tarefa do Claude deixa o artigo pronto (--preparar e --importar,
+roteiro em scripts/ROTEIRO-CLAUDE.md). O Gemini gratuito so entra se ela falhar e, se ele
+tambem falhar, sai um artigo do estoque (scripts/reserva.json).
+
 Usa apenas a biblioteca padrao do Python 3. Para ver a fila de pautas sem publicar nada:
     FORCE_PUBLISH=1 python scripts/auto_blog.py --listar
 """
@@ -38,6 +42,7 @@ POSTS_JSON = BLOG_DIR / "posts.json"
 BLOG_INDEX = BLOG_DIR / "index.html"
 SITEMAP_XML = ROOT / "sitemap.xml"
 LINKEDIN_FILE = ROOT / "linkedin" / "ultimo-post.txt"
+TODAY_JSON = ROOT / "scripts" / "artigo-do-dia.json"  # escrito pelo Claude de manha cedo
 RESERVE_JSON = ROOT / "scripts" / "reserva.json"  # artigos prontos para emergencias
 
 DOMAIN = "https://marinaclaudinoadv.com.br"
@@ -137,6 +142,7 @@ MAX_ROUNDS = 5  # versoes por pauta (a primeira e ate quatro correcoes)
 STYLE_ROUNDS = 2  # depois destas, so erro de fato, de lei ou de estrutura pede nova versao
 RETRY_SECONDS = 25
 TIME_BUDGET = 26 * 60  # depois disso, publica um artigo do estoque
+RESERVE_MINIMUM = 2  # abaixo disso, o Gemini ajuda a repor o estoque a noite
 RESERVE_SIZE = 5  # artigos prontos guardados para o dia em que o Gemini falhar
 
 # Guias praticos: respondem ao que a pessoa digita no Google quando ja tem o problema.
@@ -2621,8 +2627,8 @@ def write_first_good(api_key: str, candidates: list[dict]) -> tuple[dict, dict] 
 def fill_reserve(api_key: str, posts: list[dict]) -> int:
     """Escreve um guia e guarda no estoque, sem publicar."""
     reserve = load_reserve()
-    if len(reserve) >= RESERVE_SIZE:
-        log(f"Estoque completo ({len(reserve)} artigos).")
+    if len(reserve) >= RESERVE_MINIMUM:
+        log(f"Estoque suficiente ({len(reserve)} artigos).")
         return 0
     result = write_first_good(api_key, next_guides(posts)[:2]) if api_key else None
     if not result:
@@ -2636,8 +2642,76 @@ def fill_reserve(api_key: str, posts: list[dict]) -> int:
         }
     )
     save_reserve(reserve)
-    log(f"Guardado no estoque: {article['title']} ({len(reserve)} de {RESERVE_SIZE}).")
+    log(f"Guardado no estoque: {article['title']} ({len(reserve)}).")
     return 0
+
+
+def prepare(posts: list[dict], folder: Path, now: dt.datetime | None = None) -> int:
+    """Separa as pautas do dia para o Claude escrever, sem usar o Gemini.
+
+    Em dia de guia (ou de estoque baixo), a pauta e o proximo guia, que vai para o estoque."""
+    now = now or dt.datetime.now(LOCAL_TZ)
+    reserve = load_reserve()
+    folder.mkdir(parents=True, exist_ok=True)
+    if now.weekday() in GUIDE_WEEKDAYS:
+        if len(reserve) >= RESERVE_SIZE:
+            print(f"NADA A FAZER: dia de guia e estoque completo ({len(reserve)}).")
+            return 0
+        candidates = next_guides(posts)[:1]
+    else:
+        candidates = [c for c in rank_candidates(fetch_rss_items(), posts) if not c.get("evergreen")][:12]
+        candidates += next_guides(posts)[:1]
+    (folder / "estilo.txt").write_text(SYSTEM_PROMPT, encoding="utf-8")
+    ready = 0
+    for candidate in candidates:
+        if ready >= 5:
+            break
+        if not load_full_text(candidate):
+            continue
+        ready += 1
+        (folder / f"{ready}-pedido.txt").write_text(build_user_prompt(candidate), encoding="utf-8")
+        saved = {**candidate, "published": str(candidate.get("published", ""))}
+        (folder / f"{ready}-pauta.json").write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
+        kind = "GUIA" if candidate.get("evergreen") else candidate["source"]
+        print(f"PAUTA {ready}: [{candidate['area']}] {candidate['title']} ({kind})")
+    print(f"{ready} pautas em {folder}. Leia estilo.txt e o N-pedido.txt da pauta escolhida.")
+    return 0 if ready else 1
+
+
+def import_article(candidate_file: Path, article_file: Path, posts: list[dict]) -> int:
+    """Confere o artigo escrito pelo Claude e guarda: noticia para hoje, guia para o estoque."""
+    candidate = json.loads(candidate_file.read_text(encoding="utf-8"))
+    article = normalize_article(json.loads(article_file.read_text(encoding="utf-8")), candidate)
+    problems = find_problems(article, candidate) + style_problems(article)
+    if problems:
+        print("REPROVADO. Corrija e importe de novo:\n- " + "\n- ".join(problems))
+        return 1
+    entry = {
+        "source_title": candidate["title"], "url": candidate["url"], "source": candidate["source"],
+        "area": candidate["area"], "article": article,
+    }
+    if candidate.get("evergreen"):
+        reserve = [e for e in load_reserve() if e["source_title"] != entry["source_title"]] + [entry]
+        save_reserve(reserve)
+        print(f"APROVADO e guardado no estoque ({len(reserve)}): {article['title']}")
+    else:
+        today = dt.datetime.now(LOCAL_TZ).date().isoformat()
+        TODAY_JSON.write_text(
+            json.dumps({"date": today, **entry}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"APROVADO para hoje ({today}): [{article['category']}] {article['title']}")
+    return 0
+
+
+def take_article_of_the_day(date_iso: str) -> tuple[dict, dict] | None:
+    """Artigo que o Claude deixou pronto para hoje. Se for de outro dia, e descartado."""
+    if not TODAY_JSON.exists():
+        return None
+    entry = json.loads(TODAY_JSON.read_text(encoding="utf-8"))
+    TODAY_JSON.unlink()
+    if entry.get("date") != date_iso:
+        return None
+    return entry["article"], {"title": entry["source_title"], "url": entry["url"], "source": entry["source"]}
 
 
 def main() -> int:
@@ -2646,6 +2720,10 @@ def main() -> int:
     date_iso = dt.datetime.now(LOCAL_TZ).date().isoformat()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
 
+    if "--preparar" in sys.argv:
+        return prepare(posts, Path(sys.argv[-1]))
+    if "--importar" in sys.argv:
+        return import_article(Path(sys.argv[-2]), Path(sys.argv[-1]), posts)
     if "--estoque" in sys.argv:
         return fill_reserve(api_key, posts)
 
@@ -2657,8 +2735,10 @@ def main() -> int:
 
     reserve = load_reserve()
     guide_day = dt.date.fromisoformat(date_iso).weekday() in GUIDE_WEEKDAYS
-    result = None
-    if guide_day and reserve and "--listar" not in sys.argv:
+    result = take_article_of_the_day(date_iso) if "--listar" not in sys.argv else None
+    if result:
+        log("Usando o artigo que o Claude deixou pronto para hoje.")
+    elif guide_day and reserve and "--listar" not in sys.argv:
         log("Dia de guia pratico: usando o mais antigo do estoque.")
     else:
         candidates = rank_candidates(fetch_rss_items(), posts)
