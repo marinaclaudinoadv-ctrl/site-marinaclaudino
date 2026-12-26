@@ -1,0 +1,48 @@
+name: Estoque de artigos do blog
+
+# Escreve guias com antecedencia e guarda em scripts/reserva.json, sem publicar.
+# Eles saem nos dias de guia e tambem quando o Gemini estiver fora do ar as 09:00.
+on:
+  schedule:
+    - cron: '37 0 * * *' # 20:37 em Vilhena
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicacao-do-blog
+  cancel-in-progress: false
+
+jobs:
+  abastecer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: America/Porto_Velho
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Escrever um guia para o estoque
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -B scripts/auto_blog.py --estoque
+
+      - name: Salvar no repositorio
+        run: |
+          if [ -n "$(git status --porcelain scripts/reserva.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add scripts/reserva.json
+            git commit -m "Novo guia no estoque do blog"
+            git pull --rebase
+            git push
+          fi

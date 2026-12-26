@@ -38,6 +38,7 @@ POSTS_JSON = BLOG_DIR / "posts.json"
 BLOG_INDEX = BLOG_DIR / "index.html"
 SITEMAP_XML = ROOT / "sitemap.xml"
 LINKEDIN_FILE = ROOT / "linkedin" / "ultimo-post.txt"
+RESERVE_JSON = ROOT / "scripts" / "reserva.json"  # artigos prontos para emergencias
 
 DOMAIN = "https://marinaclaudinoadv.com.br"
 WA_NUMBER = "556999217591"
@@ -46,15 +47,17 @@ EMAIL = "marinaclaudinoadv@gmail.com"
 OAB = "OAB/RO 11.938"
 AUTHOR_SHORT = "Marina Claudino"
 AUTHOR_FULL = "Marina Claudino Alcantara"
-# Modelos do Gemini em ordem de preferencia. Se um estiver indisponivel ou sem cota,
-# o robo passa automaticamente para o seguinte.
+# Modelos do Gemini em ordem de preferencia. Cada modelo tem cota propria no Google; se um
+# estiver sobrecarregado ou sem cota, o robo passa para o seguinte.
 MODELS = [
     m.strip()
     for m in os.environ.get(
-        "GEMINI_MODELS", "gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+        "GEMINI_MODELS", "gemini-3.5-flash,gemini-3.6-flash,gemini-3.8-flash,gemini-3.7-flash"
     ).split(",")
     if m.strip()
 ]
+# Modelos menores: so entram depois de duas voltas sem sucesso nos principais.
+FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 
 # Vilhena/RO (UTC-4, sem horario de verao)
 LOCAL_TZ = dt.timezone(dt.timedelta(hours=-4))
@@ -131,7 +134,9 @@ MAX_FETCHES = 15  # materias baixadas por execucao, no maximo
 MAX_CANDIDATES = 4  # pautas efetivamente redigidas por execucao, no maximo
 MAX_ROUNDS = 5  # versoes por pauta (a primeira e ate quatro correcoes)
 STYLE_ROUNDS = 2  # depois destas, so erro de fato, de lei ou de estrutura pede nova versao
-RETRY_SECONDS = 30
+RETRY_SECONDS = 25
+TIME_BUDGET = 26 * 60  # depois disso, publica um artigo do estoque
+RESERVE_SIZE = 5  # artigos prontos guardados para o dia em que o Gemini falhar
 
 # Guias praticos: respondem ao que a pessoa digita no Google quando ja tem o problema.
 # Saem nos dias de GUIDE_WEEKDAYS (e tambem se faltar noticia). Cada guia e usado uma vez,
@@ -674,14 +679,25 @@ def rank_candidates(
 
 
 def next_guides(existing_posts: list[dict]) -> list[dict]:
-    """Guias ainda nao publicados, na ordem da lista, sem repetir tema dos ultimos posts."""
-    used = {p.get("source_title") for p in existing_posts}
+    """Guias ainda nao publicados nem guardados no estoque, na ordem da lista."""
+    used = {p.get("source_title") for p in existing_posts} | {e["source_title"] for e in load_reserve()}
     recent = [{"title": p.get("title", "")} for p in existing_posts[:10]]
     return [
         {**topic, "evergreen": True}
         for topic in EVERGREEN_TOPICS
         if topic["title"] not in used and not is_repeat(topic, recent)
     ]
+
+
+def load_reserve() -> list[dict]:
+    try:
+        return json.loads(RESERVE_JSON.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+
+
+def save_reserve(entries: list[dict]) -> None:
+    RESERVE_JSON.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def resolve_google_news(url: str) -> str:
@@ -915,8 +931,12 @@ Devolva apenas este JSON:
 O "faq" deve ter 4 ou 5 perguntas. "Direito do Trabalho" só pode ser usado quando o assunto central for relação de trabalho."""
 
 
+STARTED_AT = time.monotonic()
+EXHAUSTED: set[str] = set()  # modelos que ja gastaram a cota do dia
+
+
 def gemini_json(api_key: str, system: str, contents: list[dict]) -> dict:
-    """Chama o Gemini, com novas tentativas e troca de modelo em caso de indisponibilidade."""
+    """Chama o Gemini, alternando modelos em caso de sobrecarga ou falta de cota."""
     payload = json.dumps(
         {
             "system_instruction": {"parts": [{"text": system}]},
@@ -925,36 +945,48 @@ def gemini_json(api_key: str, system: str, contents: list[dict]) -> dict:
         }
     ).encode("utf-8")
     last_error: Exception | None = None
-    for model in MODELS:
-        for attempt in range(3):
-            req = urllib.request.Request(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                data=payload,
-                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-                method="POST",
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=240) as resp:
-                    body = json.loads(resp.read().decode("utf-8"))
-                parts = body["candidates"][0]["content"]["parts"]
-                text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
-                text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE)
-                parsed = json.loads(text)
-                if not isinstance(parsed, dict):
-                    raise ValueError("resposta fora do formato esperado")
-                log(f"  Resposta recebida de {model}.")
-                return parsed
-            except urllib.error.HTTPError as exc:
-                detail = exc.read().decode("utf-8", errors="ignore")[:600].replace("\n", " ")
-                last_error = RuntimeError(f"{model}: HTTP {exc.code} {detail}")
-                log(f"  {last_error}")
-                if exc.code not in (429, 500, 502, 503, 504):
-                    break
-                time.sleep(RETRY_SECONDS * (attempt + 1))
-            except Exception as exc:
-                last_error = exc
-                log(f"  {model}: {exc}")
+    for model in MODELS + MODELS + FALLBACK_MODELS + FALLBACK_MODELS:
+        if model in EXHAUSTED:
+            continue
+        if time.monotonic() - STARTED_AT > TIME_BUDGET:
+            raise RuntimeError("tempo maximo de redacao esgotado")
+        req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            data=payload,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            parts = body["candidates"][0]["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE)
+            parsed = json.loads(text)
+            if not isinstance(parsed, dict):
+                raise ValueError("resposta fora do formato esperado")
+            usage = body.get("usageMetadata", {})
+            sent = usage.get("promptTokenCount", 0)
+            log(f"  Resposta de {model} (tokens: {sent} lidos, {usage.get('totalTokenCount', sent) - sent} gerados).")
+            return parsed
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="ignore")
+            last_error = RuntimeError(f"{model}: HTTP {exc.code}")
+            if exc.code == 429 and re.search(r"PerDay", detail):
+                log(f"  {model}: cota do dia esgotada.")
+                EXHAUSTED.add(model)
+            elif exc.code == 429:
+                log(f"  {model}: limite por minuto atingido.")
                 time.sleep(RETRY_SECONDS)
+            elif exc.code in (500, 502, 503, 504):
+                log(f"  {model}: sobrecarregado (HTTP {exc.code}).")
+                time.sleep(min(5, RETRY_SECONDS))
+            else:
+                log(f"  {model}: HTTP {exc.code} {detail[:200]}")
+                EXHAUSTED.add(model)
+        except Exception as exc:
+            last_error = exc
+            log(f"  {model}: {exc}")
     raise RuntimeError(f"Gemini indisponivel: {last_error}")
 
 
@@ -1343,11 +1375,86 @@ def build_article_styles() -> str:
       top: 0;
       left: 0;
       width: 0%;
-      height: 3.5px;
-      background: linear-gradient(90deg, var(--bronze), #D1B07C);
+      height: 5px;
+      background: linear-gradient(90deg, var(--bronze), #E9CC98);
+      border-radius: 0 3px 3px 0;
       z-index: 1000;
       transition: width 80ms linear;
     }
+
+    .read-progress-track {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: #33404D;
+      z-index: 999;
+    }
+
+    /* Coluna do artigo + coluna lateral (sumario e WhatsApp) */
+    .ed-side { display: none; }
+    .ed-side-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin: 0 0 0.6rem;
+    }
+    .ed-side-label span { color: var(--bronze-dark); font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
+    @media (min-width: 1140px) {
+      .ed-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 760px) 290px;
+        justify-content: center;
+        align-items: start;
+        gap: 2rem;
+      }
+      .ed-side {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        position: sticky;
+        top: 92px;
+        max-height: calc(100vh - 112px);
+      }
+      .ed-side-toc {
+        flex: 0 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.1rem 1rem 1rem 1.15rem;
+      }
+      .ed-side-toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
+      .ed-side-toc a {
+        display: block;
+        margin-left: -2px;
+        padding: 0.36rem 0 0.36rem 0.85rem;
+        border-left: 2px solid transparent;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.86rem;
+        line-height: 1.4;
+      }
+      .ed-side-toc a:hover { color: var(--bronze-dark); }
+      .ed-side-toc a.is-active { color: var(--ink); font-weight: 700; border-left-color: var(--bronze); }
+      .ed-side-wa {
+        flex: none;
+        background: var(--wa-bg);
+        border: 1px solid var(--wa-border);
+        border-radius: 12px;
+        padding: 1.05rem 1.1rem 1.1rem;
+      }
+      .ed-side-wa p { margin: 0 0 0.75rem; font-size: 0.9rem; line-height: 1.45; color: var(--navy); }
+      .ed-side-wa .wa-cta-btn { display: flex; justify-content: center; }
+      .ed-card .ed-toc { display: none; }
+      .ed-wa-float { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     /* Header */
     .ed-header {
@@ -1552,6 +1659,8 @@ def build_article_styles() -> str:
       padding: 1.25rem 1.4rem;
       margin: 0 0 2.1rem;
     }
+    .ed-toc summary.ed-toc-title { cursor: pointer; }
+    .ed-toc:not([open]) .ed-toc-title { margin: 0; }
     .ed-toc-title {
       font-family: var(--font-sans);
       font-size: 0.82rem;
@@ -1949,11 +2058,15 @@ def build_article_styles() -> str:
       white-space: nowrap;
     }
 
+    @media (max-width: 1139px) {
+      .ed-wa-float { padding: 0.9rem; }
+      .ed-wa-float span { display: none; }
+    }
     @media (max-width: 640px) {
       .ed-main { padding: 1rem 0.65rem 5rem; }
       .ed-card { padding: 1.5rem 1.15rem; border-radius: 10px; }
       .ed-author-card { flex-direction: column; align-items: flex-start; }
-      .ed-wa-float span { display: inline; }
+      .ed-brand span { display: none; }
       .ed-cookie-bar { left: 10px; right: 10px; bottom: 72px; max-width: none; }
       .ed-nav a.hide-sm { display: none; }
     }
@@ -1996,8 +2109,8 @@ def render_article_html(
         bullets = "\n".join(
             f"            <li>{html.escape(b)}</li>" for b in article["summary_bullets"]
         )
-        summary_html = f"""          <section class="ed-summary" aria-label="Resumo do artigo">
-            <p class="ed-summary-title">Em resumo</p>
+        summary_html = f"""          <section class="ed-summary" aria-label="Síntese do artigo">
+            <p class="ed-summary-title">Síntese</p>
             <ul>
 {bullets}
             </ul>
@@ -2051,18 +2164,24 @@ def render_article_html(
         )
 
     # 8) Montar Sumario "Neste artigo"
-    toc_html = ""
+    toc_html = side_toc_html = ""
     if len(toc_items) >= 2:
         toc_li = "\n".join(
             f'              <li><a href="#{aid}">{html.escape(label)}</a></li>'
             for aid, label in toc_items
         )
-        toc_html = f"""          <nav class="ed-toc" aria-label="Sumário do artigo">
-            <p class="ed-toc-title">Neste artigo</p>
+        toc_html = f"""          <details class="ed-toc" open>
+            <summary class="ed-toc-title">Neste artigo</summary>
             <ol>
 {toc_li}
             </ol>
-          </nav>"""
+          </details>"""
+        side_toc_html = f"""        <nav class="ed-side-toc" aria-label="Sumário do artigo">
+          <p class="ed-side-label">Neste artigo <span id="read-pct">0% lido</span></p>
+          <ol>
+{toc_li}
+          </ol>
+        </nav>"""
 
     # 9) Artigos relacionados
     related_html = ""
@@ -2205,6 +2324,7 @@ def render_article_html(
   </script>
 </head>
 <body>
+  <div class="read-progress-track" aria-hidden="true"></div>
   <div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
   <header class="ed-header">
@@ -2221,7 +2341,9 @@ def render_article_html(
   </header>
 
   <main class="ed-main">
-    <article class="ed-card">
+    <div class="ed-layout">
+    <div>
+    <article class="ed-card" id="artigo">
       <div class="ed-measure">
         <nav class="ed-breadcrumb" aria-label="Trilha de navegação">
           <a href="../">Início</a>
@@ -2296,6 +2418,18 @@ def render_article_html(
     </article>
 
 {related_html}
+    </div>
+    <aside class="ed-side" aria-label="Sumário e contato">
+{side_toc_html}
+        <div class="ed-side-wa">
+          <p>Ficou com dúvida sobre o seu caso?</p>
+          <a href="{html.escape(wa_url)}" target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+            {SVG_WA_SM}
+            <span>Falar pelo WhatsApp</span>
+          </a>
+        </div>
+    </aside>
+    </div>
   </main>
 
   <footer class="ed-footer">
@@ -2343,15 +2477,28 @@ def render_article_html(
 
   <script>
     (function () {{
+      // Barra de andamento, porcentagem lida e topico atual do sumario
       var bar = document.getElementById('read-progress');
-      if (bar) {{
-        window.addEventListener('scroll', function () {{
-          var doc = document.documentElement;
-          var total = doc.scrollHeight - doc.clientHeight;
-          var pct = total > 0 ? Math.min(100, (window.scrollY / total) * 100) : 0;
-          bar.style.width = pct.toFixed(2) + '%';
-        }}, {{ passive: true }});
+      var pctEl = document.getElementById('read-pct');
+      var art = document.getElementById('artigo');
+      var links = [].slice.call(document.querySelectorAll('.ed-side-toc a'));
+      var heads = links.map(function (a) {{ return document.getElementById(a.getAttribute('href').slice(1)); }});
+      function update() {{
+        var box = art.getBoundingClientRect();
+        var total = box.height - window.innerHeight * 0.6;
+        var pct = Math.max(0, Math.min(100, total > 0 ? (-box.top / total) * 100 : 0));
+        bar.style.width = pct.toFixed(2) + '%';
+        if (pctEl) pctEl.textContent = Math.round(pct) + '% lido';
+        var current = -1;
+        heads.forEach(function (h, i) {{ if (h && h.getBoundingClientRect().top < 140) current = i; }});
+        links.forEach(function (a, i) {{
+          a.classList.toggle('is-active', i === current);
+          if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        }});
       }}
+      window.addEventListener('scroll', update, {{ passive: true }});
+      window.addEventListener('resize', update);
+      update();
       var yr = document.getElementById('ed-year');
       if (yr) yr.textContent = String(new Date().getFullYear());
       var cBar = document.getElementById('ed-cookie-bar');
@@ -2446,36 +2593,11 @@ def already_published_today(posts: list[dict], today: str) -> bool:
     return any(p.get("datePublished") == today for p in posts)
 
 
-def main() -> int:
-    data = load_posts_data()
-    posts = data.get("posts", [])
-    date_iso = dt.datetime.now(LOCAL_TZ).date().isoformat()
-
-    # As execucoes de reserva nao publicam de novo se o artigo do dia ja saiu.
-    # A execucao manual (Run workflow) sempre publica.
-    if os.environ.get("FORCE_PUBLISH") != "1" and already_published_today(posts, date_iso):
-        log("O artigo de hoje ja foi publicado. Nada a fazer.")
-        return 0
-
-    candidates = rank_candidates(fetch_rss_items(), posts)
-    if dt.date.fromisoformat(date_iso).weekday() in GUIDE_WEEKDAYS or os.environ.get("FORCE_GUIDE") == "1":
-        log("Dia de guia pratico.")
-        candidates = next_guides(posts)[:2] + [c for c in candidates if not c.get("evergreen")]
-    log(f"{len(candidates)} pautas possiveis. Primeiras da fila:")
-    for c in candidates[:8]:
-        log(f"  [{c['area']}] {c['title']} ({c['source'] or 'guia pratico'})")
-    if "--listar" in sys.argv:
-        return 0
-
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        log("ERRO: GEMINI_API_KEY nao configurada em Settings > Secrets. Site mantido intacto.")
-        return 1
-
-    article = None
-    candidate: dict = {}
+def write_first_good(api_key: str, candidates: list[dict]) -> tuple[dict, dict] | None:
+    """Tenta as pautas em ordem ate um artigo passar na conferencia."""
     written = 0
-    for candidate in candidates[:MAX_FETCHES] + [c for c in candidates[MAX_FETCHES:] if c.get("evergreen")]:
+    queue = candidates[:MAX_FETCHES] + [c for c in candidates[MAX_FETCHES:] if c.get("evergreen")]
+    for candidate in queue:
         if written >= MAX_CANDIDATES:
             break
         log(f"Pauta: [{candidate['area']}] {candidate['title']} ({candidate['source'] or 'guia pratico'})")
@@ -2485,17 +2607,88 @@ def main() -> int:
         try:
             article = write_article(api_key, candidate)
         except Exception as exc:
-            log(f"ERRO: {exc}. Site mantido intacto.")
-            return 1
+            log(f"ERRO na redacao: {exc}.")
+            return None
         if article:
-            break
+            return article, candidate
         log("  Pauta descartada; passando para a proxima.")
+    return None
 
-    if not article:
-        # Codigo 1 faz o GitHub avisar por e-mail; a execucao de reserva tenta de novo.
-        log("ERRO: nenhum artigo passou na conferencia. Site mantido intacto.")
+
+def fill_reserve(api_key: str, posts: list[dict]) -> int:
+    """Escreve um guia e guarda no estoque, sem publicar."""
+    reserve = load_reserve()
+    if len(reserve) >= RESERVE_SIZE:
+        log(f"Estoque completo ({len(reserve)} artigos).")
+        return 0
+    result = write_first_good(api_key, next_guides(posts)[:2]) if api_key else None
+    if not result:
+        log("Estoque nao foi abastecido desta vez.")
         return 1
+    article, candidate = result
+    reserve.append(
+        {
+            "source_title": candidate["title"], "url": candidate["url"], "source": candidate["source"],
+            "area": candidate["area"], "article": article,
+        }
+    )
+    save_reserve(reserve)
+    log(f"Guardado no estoque: {article['title']} ({len(reserve)} de {RESERVE_SIZE}).")
+    return 0
 
+
+def main() -> int:
+    data = load_posts_data()
+    posts = data.get("posts", [])
+    date_iso = dt.datetime.now(LOCAL_TZ).date().isoformat()
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+
+    if "--estoque" in sys.argv:
+        return fill_reserve(api_key, posts)
+
+    # As execucoes de reserva nao publicam de novo se o artigo do dia ja saiu.
+    # A execucao manual (Run workflow) sempre publica.
+    if os.environ.get("FORCE_PUBLISH") != "1" and already_published_today(posts, date_iso):
+        log("O artigo de hoje ja foi publicado. Nada a fazer.")
+        return 0
+
+    reserve = load_reserve()
+    guide_day = dt.date.fromisoformat(date_iso).weekday() in GUIDE_WEEKDAYS
+    result = None
+    if guide_day and reserve and "--listar" not in sys.argv:
+        log("Dia de guia pratico: usando o mais antigo do estoque.")
+    else:
+        candidates = rank_candidates(fetch_rss_items(), posts)
+        if guide_day:
+            log("Dia de guia pratico.")
+            candidates = next_guides(posts)[:2] + [c for c in candidates if not c.get("evergreen")]
+        log(f"{len(candidates)} pautas possiveis. Primeiras da fila:")
+        for c in candidates[:8]:
+            log(f"  [{c['area']}] {c['title']} ({c['source'] or 'guia pratico'})")
+        if "--listar" in sys.argv:
+            return 0
+        if api_key:
+            result = write_first_good(api_key, candidates)
+        else:
+            log("ERRO: GEMINI_API_KEY nao configurada em Settings > Secrets.")
+
+    if not result and reserve:
+        entry = reserve.pop(0)
+        log(f"Publicando do estoque: {entry['article']['title']}")
+        result = entry["article"], {"title": entry["source_title"], "url": entry["url"], "source": entry["source"]}
+        save_reserve(reserve)
+    if not result:
+        # Codigo 1 faz o GitHub avisar por e-mail; a execucao seguinte tenta de novo.
+        log("ERRO: nenhum artigo aprovado e estoque vazio. Site mantido intacto.")
+        return 1
+    article, candidate = result
+    publish(article, candidate, data, date_iso)
+    return 0
+
+
+def publish(article: dict, candidate: dict, data: dict, date_iso: str) -> None:
+    """Grava a pagina e atualiza a lista do blog, o sitemap e a legenda do LinkedIn."""
+    posts = data["posts"]
     # Garantir slug unico
     existing_slugs = {p.get("slug", "") for p in posts}
     base_slug = article["slug"]
@@ -2547,7 +2740,6 @@ def main() -> int:
     write_linkedin_caption(article, article_url)
 
     log(f"Sucesso! Novo artigo publicado: blog/{slug}.html ({article.get('read_time')})")
-    return 0
 
 
 if __name__ == "__main__":

@@ -4,108 +4,968 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Adicional de Insalubridade e Acidente de Trabalho | Marina Claudino</title>
-  <meta name="description" content="Saiba como funcionam os graus de insalubridade (NR-15), a pericia técnica, o fornecimento de EPI, a emissão da CAT e a estabilidade após acidente de trabalho." />
-  <meta name="keywords" content="adicional de insalubridade, acidente de trabalho, estabilidade acidentaria, NR-15, TRT 14 Rondonia" />
-  <meta name="author" content="Marina Claudino, OAB/RO 11.938" />
+  <meta name="description" content="Saiba como funcionam os graus de insalubridade (NR-15), a perícia técnica, o fornecimento de EPI, a emissão da CAT e a estabilidade após acidente de trabalho." />
+  <meta name="keywords" content="adicional de insalubridade, acidente de trabalho, estabilidade acidentária, NR-15, TRT 14 Rondônia" />
+  <meta name="author" content="Marina Claudino Alcantara, OAB/RO 11.938" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://marinaclaudinoadv.com.br/blog/adicional-insalubridade-acidente-de-trabalho.html" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Adicional de Insalubridade e Acidente de Trabalho | Marina Claudino" />
-  <meta property="og:description" content="Saiba como funcionam os graus de insalubridade (NR-15), a pericia técnica, o fornecimento de EPI, a emissão da CAT e a estabilidade após acidente de trabalho." />
+  <meta property="og:description" content="Saiba como funcionam os graus de insalubridade (NR-15), a perícia técnica, o fornecimento de EPI, a emissão da CAT e a estabilidade após acidente de trabalho." />
   <meta property="og:url" content="https://marinaclaudinoadv.com.br/blog/adicional-insalubridade-acidente-de-trabalho.html" />
   <meta property="og:image" content="https://marinaclaudinoadv.com.br/assets/marina-real.jpg" />
   <meta property="article:published_time" content="2026-12-15" />
+  <meta property="article:modified_time" content="2026-12-15" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Adicional de Insalubridade e Acidente de Trabalho | Marina Claudino" />
-  <meta name="twitter:description" content="Saiba como funcionam os graus de insalubridade (NR-15), a pericia técnica, o fornecimento de EPI, a emissão da CAT e a estabilidade após acidente de trabalho." />
+  <meta name="twitter:description" content="Saiba como funcionam os graus de insalubridade (NR-15), a perícia técnica, o fornecimento de EPI, a emissão da CAT e a estabilidade após acidente de trabalho." />
   <meta name="twitter:image" content="https://marinaclaudinoadv.com.br/assets/marina-real.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="../styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --navy: #141C24;
+      --navy-soft: #1F2B37;
+      --bronze: #B08D57;
+      --bronze-dark: #8C6E3F;
+      --bronze-soft: #F5EFE6;
+      --ink: #111827;
+      --body: #334155;
+      --muted: #64748B;
+      --border: #E5E0D8;
+      --wa: #1FA855;
+      --wa-dark: #168743;
+      --wa-bg: #EBF7F0;
+      --wa-border: #C2E5CF;
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg-cream);
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra de progresso de leitura */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--bronze), #E9CC98);
+      border-radius: 0 3px 3px 0;
+      z-index: 1000;
+      transition: width 80ms linear;
+    }
+
+    .read-progress-track {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: #33404D;
+      z-index: 999;
+    }
+
+    /* Coluna do artigo + coluna lateral (sumario e WhatsApp) */
+    .ed-side { display: none; }
+    .ed-side-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin: 0 0 0.6rem;
+    }
+    .ed-side-label span { color: var(--bronze-dark); font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
+    @media (min-width: 1140px) {
+      .ed-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 760px) 290px;
+        justify-content: center;
+        align-items: start;
+        gap: 2rem;
+      }
+      .ed-side {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        position: sticky;
+        top: 92px;
+        max-height: calc(100vh - 112px);
+      }
+      .ed-side-toc {
+        flex: 0 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.1rem 1rem 1rem 1.15rem;
+      }
+      .ed-side-toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
+      .ed-side-toc a {
+        display: block;
+        margin-left: -2px;
+        padding: 0.36rem 0 0.36rem 0.85rem;
+        border-left: 2px solid transparent;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.86rem;
+        line-height: 1.4;
+      }
+      .ed-side-toc a:hover { color: var(--bronze-dark); }
+      .ed-side-toc a.is-active { color: var(--ink); font-weight: 700; border-left-color: var(--bronze); }
+      .ed-side-wa {
+        flex: none;
+        background: var(--wa-bg);
+        border: 1px solid var(--wa-border);
+        border-radius: 12px;
+        padding: 1.05rem 1.1rem 1.1rem;
+      }
+      .ed-side-wa p { margin: 0 0 0.75rem; font-size: 0.9rem; line-height: 1.45; color: var(--navy); }
+      .ed-side-wa .wa-cta-btn { display: flex; justify-content: center; }
+      .ed-card .ed-toc { display: none; }
+      .ed-wa-float { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* Header */
+    .ed-header {
+      background: var(--navy);
+      border-bottom: 3px solid var(--bronze);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+    .ed-header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .ed-brand {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .ed-brand span { color: var(--bronze); font-weight: 500; }
+    .ed-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ed-nav::-webkit-scrollbar { display: none; }
+    .ed-nav a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .ed-nav a:hover { color: var(--bronze); }
+    .ed-nav a.ed-nav-cta {
+      color: var(--navy);
+      background: var(--bronze);
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .ed-nav a.ed-nav-cta:hover { background: #C4A26C; color: var(--navy); }
+
+    /* Wrapper e card do artigo */
+    .ed-main {
+      padding: 2rem 1rem 4rem;
+    }
+    .ed-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem 2.25rem;
+      box-shadow: 0 8px 30px rgba(20, 28, 36, 0.045);
+    }
+    .ed-measure {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Breadcrumb e voltar */
+    .ed-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .ed-breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .ed-breadcrumb a:hover { color: var(--bronze-dark); text-decoration: underline; }
+    .ed-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--bronze-dark);
+      text-decoration: none;
+      margin-bottom: 1rem;
+    }
+    .ed-back:hover { text-decoration: underline; }
+
+    /* Badge de categoria + H1 + Lead */
+    .ed-cat-badge {
+      display: inline-block;
+      background: var(--bronze-soft);
+      color: var(--navy);
+      border: 1px solid #DFD3BF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h1.ed-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .ed-lead {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: #475569;
+      margin: 0 0 1.4rem;
+    }
+
+    /* Byline */
+    .ed-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.95rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .ed-byline-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .ed-author-name { color: var(--ink); font-weight: 700; }
+    .ed-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+    .ed-share-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--wa-border);
+      background: var(--wa-bg);
+      color: var(--wa-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ed-share-pill:hover { background: #D7EFE0; border-color: var(--wa); }
+
+    /* Em resumo */
+    .ed-summary {
+      background: var(--bronze-soft);
+      border-left: 4px solid var(--bronze);
+      border-radius: 0 10px 10px 0;
+      padding: 1.2rem 1.35rem;
+      margin: 0 0 1.65rem;
+    }
+    .ed-summary-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bronze-dark);
+      margin: 0 0 0.55rem;
+    }
+    .ed-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--ink);
+    }
+    .ed-summary li { margin-bottom: 0.35rem; font-size: 0.96rem; }
+    .ed-summary li:last-child { margin-bottom: 0; }
+
+    /* Sumario (TOC) */
+    .ed-toc {
+      background: #F8F7F4;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 0 0 2.1rem;
+    }
+    .ed-toc summary.ed-toc-title { cursor: pointer; }
+    .ed-toc:not([open]) .ed-toc-title { margin: 0; }
+    .ed-toc-title {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin: 0 0 0.65rem;
+    }
+    .ed-toc ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .ed-toc a {
+      color: var(--navy-soft);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    .ed-toc a:hover {
+      color: var(--bronze-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Corpo editorial */
+    .ed-body {
+      font-size: 1.0625rem;
+      line-height: 1.8;
+      color: var(--body);
+    }
+    .ed-body h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.8vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 2.6rem 0 0.85rem;
+      scroll-margin-top: 84px;
+    }
+    .ed-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy);
+      margin: 1.75rem 0 0.55rem;
+      scroll-margin-top: 84px;
+    }
+    .ed-body p { margin: 0 0 1.15rem; }
+    .ed-body ul, .ed-body ol {
+      margin: 0 0 1.3rem;
+      padding-left: 1.35rem;
+    }
+    .ed-body li { margin-bottom: 0.5rem; }
+    .ed-body a {
+      color: var(--bronze-dark);
+      text-decoration: underline;
+      text-decoration-color: var(--bronze);
+      text-underline-offset: 3px;
+    }
+    .ed-body a:hover { color: var(--navy); }
+    .ed-body strong { color: var(--ink); font-weight: 700; }
+
+    /* Callout editorial */
+    .article-callout {
+      background: #F4F6F8;
+      border-left: 4px solid var(--navy);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      color: var(--navy);
+      font-size: 0.98rem;
+    }
+    .article-callout p { margin: 0; }
+
+    /* Tabelas comparativas */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.65rem 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .ed-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      min-width: 480px;
+    }
+    .ed-body thead {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .ed-body th {
+      text-align: left;
+      padding: 0.78rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+    .ed-body td {
+      padding: 0.75rem 0.95rem;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .ed-body tbody tr:nth-child(even) { background: #FAF9F6; }
+
+    /* CTAs WhatsApp sobrios (OAB 205/2021) */
+    .wa-cta-box {
+      background: var(--wa-bg);
+      border: 1px solid var(--wa-border);
+      border-left: 5px solid var(--wa);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      margin: 2.1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.25rem;
+    }
+    .wa-cta-content { flex: 1 1 300px; }
+    .wa-cta-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--wa-dark);
+      margin: 0 0 0.25rem;
+    }
+    .wa-cta-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 0.3rem;
+      line-height: 1.3;
+    }
+    .wa-cta-text {
+      margin: 0;
+      font-size: 0.91rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .wa-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--wa);
+      color: #FFFFFF !important;
+      text-decoration: none !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.72rem 1.2rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .wa-cta-btn:hover { background: var(--wa-dark); transform: translateY(-1px); }
+
+    /* FAQ */
+    .ed-faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+    }
+    .ed-faq-item:last-child { border-bottom: none; }
+    .ed-faq-item h3 {
+      margin: 0 0 0.4rem !important;
+      font-size: 1.12rem !important;
+      color: var(--ink) !important;
+    }
+    .ed-faq-item p { margin: 0 !important; font-size: 0.98rem; }
+
+    /* Fontes */
+    .ed-sources {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .ed-sources h2 { margin-top: 0 !important; font-size: 1.25rem !important; }
+    .ed-sources ul { font-size: 0.9rem; color: var(--muted); }
+    .ed-sources a { color: var(--bronze-dark); }
+
+    /* Aviso informativo obrigatorio */
+    .ed-disclaimer {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--muted);
+      background: #F8F7F4;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 1.75rem 0 0;
+      line-height: 1.55;
+    }
+
+    /* Bio da autora */
+    .ed-author-card {
+      margin-top: 2.25rem;
+      padding: 1.5rem;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bronze);
+      border-radius: 10px;
+      display: flex;
+      gap: 1.15rem;
+      align-items: flex-start;
+    }
+    .ed-author-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--bronze);
+      flex-shrink: 0;
+    }
+    .ed-author-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bronze-dark);
+      margin-bottom: 0.2rem;
+    }
+    .ed-author-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      margin: 0 0 0.35rem;
+      color: var(--ink);
+    }
+    .ed-author-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--body);
+    }
+
+    /* Artigos relacionados */
+    .ed-related {
+      max-width: 760px;
+      margin: 2rem auto 0;
+    }
+    .ed-related h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin: 0 0 1rem;
+    }
+    .ed-related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .ed-related-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.15rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .ed-related-card:hover { border-color: var(--bronze); transform: translateY(-2px); }
+    .ed-related-cat {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--bronze-dark);
+    }
+    .ed-related-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.32;
+      color: var(--ink);
+      margin: 0;
+    }
+    .ed-related-link {
+      margin-top: auto;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+    }
+
+    /* Rodape institucional */
+    .ed-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      border-top: 3px solid var(--bronze);
+      padding: 2.75rem 1.25rem 2rem;
+      font-size: 0.875rem;
+    }
+    .ed-footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .ed-footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.5rem;
+    }
+    .ed-footer-brand span { color: var(--bronze); }
+    .ed-footer h4 {
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.75rem;
+    }
+    .ed-footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .ed-footer a { color: #CBD5E1; text-decoration: none; }
+    .ed-footer a:hover { color: var(--bronze); }
+    .ed-footer-bottom {
+      max-width: 1120px;
+      margin: 2rem auto 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.8rem;
+      color: #94A3B8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+    }
+
+    /* Botao flutuante WhatsApp (foco mobile) */
+    .ed-wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 850;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--wa);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.72rem 1.05rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(20, 28, 36, 0.22);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .ed-wa-float:hover { background: var(--wa-dark); transform: translateY(-2px); }
+
+    /* Aviso discreto de cookies/privacidade */
+    .ed-cookie-bar {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      max-width: 420px;
+      background: var(--navy);
+      color: #E2E8F0;
+      border: 1px solid rgba(176, 141, 87, 0.45);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      display: none;
+      align-items: center;
+      gap: 0.85rem;
+      z-index: 950;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .ed-cookie-bar.show { display: flex; }
+    .ed-cookie-btn {
+      background: var(--bronze);
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.78rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1139px) {
+      .ed-wa-float { padding: 0.9rem; }
+      .ed-wa-float span { display: none; }
+    }
+    @media (max-width: 640px) {
+      .ed-main { padding: 1rem 0.65rem 5rem; }
+      .ed-card { padding: 1.5rem 1.15rem; border-radius: 10px; }
+      .ed-author-card { flex-direction: column; align-items: flex-start; }
+      .ed-brand span { display: none; }
+      .ed-cookie-bar { left: 10px; right: 10px; bottom: 72px; max-width: none; }
+      .ed-nav a.hide-sm { display: none; }
+    }
+    
+  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Adicional de insalubridade e acidente de trabalho: o que a lei exige para proteção do trabalhador",
-  "description": "Saiba como funcionam os graus de insalubridade (NR-15), a pericia técnica, o fornecimento de EPI, a emissão da CAT e a estabilidade após acidente de trabalho.",
-  "datePublished": "2026-12-15",
-  "dateModified": "2026-12-23",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://marinaclaudinoadv.com.br/blog/adicional-insalubridade-acidente-de-trabalho.html"
-  },
-  "image": "https://marinaclaudinoadv.com.br/assets/marina-real.jpg",
-  "author": {
-    "@type": "Person",
-    "name": "Marina Claudino",
-    "jobTitle": "Advogada Trabalhista",
-    "identifier": "OAB/RO 11.938",
-    "url": "https://marinaclaudinoadv.com.br/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Marina Claudino Advocacia Trabalhista",
-    "url": "https://marinaclaudinoadv.com.br/"
-  },
-  "keywords": "adicional de insalubridade, acidente de trabalho, estabilidade acidentaria, NR-15, TRT 14 Rondonia"
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://marinaclaudinoadv.com.br/#legalservice",
+      "name": "Marina Claudino Alcantara Advocacia",
+      "url": "https://marinaclaudinoadv.com.br/",
+      "telephone": "+556999217591",
+      "email": "marinaclaudinoadv@gmail.com",
+      "image": "https://marinaclaudinoadv.com.br/assets/marina-real.jpg",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vilhena",
+        "addressRegion": "RO",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Vilhena"
+        },
+        {
+          "@type": "State",
+          "name": "Rondônia"
+        },
+        {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Marina Claudino Alcantara",
+        "identifier": "OAB/RO 11.938",
+        "jobTitle": "Advogada"
+      }
+    },
+    {
+      "@type": "Article",
+      "headline": "Adicional de insalubridade e acidente de trabalho: o que a lei exige para proteção do trabalhador",
+      "description": "Saiba como funcionam os graus de insalubridade (NR-15), a perícia técnica, o fornecimento de EPI, a emissão da CAT e a estabilidade após acidente de trabalho.",
+      "articleSection": "Saúde e Segurança",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://marinaclaudinoadv.com.br/blog/adicional-insalubridade-acidente-de-trabalho.html"
+      },
+      "image": "https://marinaclaudinoadv.com.br/assets/marina-real.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Marina Claudino Alcantara",
+        "identifier": "OAB/RO 11.938",
+        "jobTitle": "Advogada em Direito do Trabalho, Previdenciário e Civil",
+        "url": "https://marinaclaudinoadv.com.br/"
+      },
+      "publisher": {
+        "@id": "https://marinaclaudinoadv.com.br/#legalservice"
+      },
+      "keywords": "adicional de insalubridade, acidente de trabalho, estabilidade acidentária, NR-15, TRT 14 Rondônia",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://marinaclaudinoadv.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://marinaclaudinoadv.com.br/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Saúde e Segurança",
+          "item": "https://marinaclaudinoadv.com.br/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Adicional de insalubridade e acidente de trabalho: o que a lei exige para proteção do trabalhador",
+          "item": "https://marinaclaudinoadv.com.br/blog/adicional-insalubridade-acidente-de-trabalho.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Recebo EPI. Ainda posso ter direito ao adicional?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pode ter. O empregador precisa comprovar que o equipamento era adequado ao risco, tinha Certificado de Aprovação válido e que seu uso era orientado e fiscalizado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quem define o grau de insalubridade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A caracterização exige perícia feita por médico do trabalho ou engenheiro de segurança do trabalho, conforme o art. 195 da CLT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quem pode emitir a CAT se a empresa não emitir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O próprio trabalhador, seus dependentes, o sindicato ou o médico podem registrar a comunicação."
+          }
+        }
+      ]
+    }
+  ]
 }
   </script>
 </head>
 <body>
-  <header id="site-header" class="site-header solid">
-    <div class="container header-inner">
-      <a href="../" class="brand">Marina <span class="text-gold">Claudino</span></a>
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="../#sobre" class="nav-link">Sobre</a>
-        <a href="../#areas" class="nav-link">Áreas</a>
-        <a href="../#empresas" class="nav-link">Empresas</a>
-        <a href="./" class="nav-link active">Blog</a>
-        <a href="../#faq" class="nav-link">FAQ</a>
-        <a href="../#contato" class="nav-link">Contato</a>
-        <a href="../#contato" class="btn-gold-sm">Fale Comigo</a>
+  <div class="read-progress-track" aria-hidden="true"></div>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../" class="ed-brand">Marina Claudino <span>· Advocacia</span></a>
+      <nav class="ed-nav" aria-label="Navegação principal">
+        <a href="../" class="hide-sm">Início</a>
+        <a href="./">Blog</a>
+        <a href="../#areas" class="hide-sm">Áreas</a>
+        <a href="../#sobre" class="hide-sm">Sobre</a>
+        <a href="../#contato" class="ed-nav-cta">Contato</a>
       </nav>
-      <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div id="mobile-menu" class="mobile-menu">
-      <a href="../#sobre" class="m-link">Sobre</a>
-      <a href="../#areas" class="m-link">Áreas</a>
-      <a href="../#empresas" class="m-link">Empresas</a>
-      <a href="./" class="m-link">Blog</a>
-      <a href="../#faq" class="m-link">FAQ</a>
-      <a href="../#contato" class="m-link">Contato</a>
-      <a href="../#contato" class="btn-gold-sm">Fale Comigo</a>
     </div>
   </header>
 
-  <main class="article-main bg-white-warm">
-    <article class="article-container">
-      <nav class="breadcrumb" aria-label="Trilha de navegação">
-        <a href="../">Início</a>
-        <span aria-hidden="true">/</span>
-        <a href="./">Blog</a>
-        <span aria-hidden="true">/</span>
-        <span>Saude e Seguranca</span>
-      </nav>
+  <main class="ed-main">
+    <div class="ed-layout">
+    <div>
+    <article class="ed-card" id="artigo">
+      <div class="ed-measure">
+        <nav class="ed-breadcrumb" aria-label="Trilha de navegação">
+          <a href="../">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="./">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span>Saúde e Segurança</span>
+        </nav>
 
-      <a href="./" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Voltar para todos os artigos</a>
+        <a href="./" class="ed-back"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Voltar para o blog</a>
 
-      <div class="article-meta">
-        <span class="blog-tag">Saude e Seguranca</span>
-        <span class="blog-date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> 15 de dezembro de 2026</span>
-        <span>6 min de leitura</span>
-      </div>
+        <div>
+          <span class="ed-cat-badge">Saúde e Segurança</span>
+        </div>
 
-      <h1 class="article-title">Adicional de insalubridade e acidente de trabalho: o que a lei exige para proteção do trabalhador</h1>
-      <p class="article-lead">Ambientes com ruido excessivo, calor, agentes químicos ou risco de acidentes exigem cumprimento rigoroso das Normas Regulamentadoras. Entenda os requisitos do adicional de insalubridade e da estabilidade acidentária.</p>
+        <h1 class="ed-title">Adicional de insalubridade e acidente de trabalho: o que a lei exige para proteção do trabalhador</h1>
+        <p class="ed-lead">Ambientes com ruído excessivo, calor, agentes químicos ou risco de acidentes exigem cumprimento rigoroso das Normas Regulamentadoras. Entenda os requisitos do adicional de insalubridade e da estabilidade acidentária.</p>
 
-      <div class="article-body">
-<p>Em setores muito presentes na economia de Vilhena, do Cone Sul e de Rondônia, como agronegocio, agroindústria, transporte, construção civil, saúde e serviços, a exposição a agentes nocivos e o risco de acidentes fazem parte da rotina de milhares de trabalhadores. Conhecer os critérios legais ajuda tanto na prevenção quanto na correta aplicação dos direitos previstos na CLT e na legislacao previdenciária.</p>
+        <div class="ed-byline">
+          <div class="ed-byline-left">
+            <span>Por <span class="ed-author-name">Marina Claudino</span> · OAB/RO 11.938</span>
+            <span class="ed-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> <time datetime="2026-12-15">15/12/2026</time></span>
+            <span class="ed-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min de leitura</span>
+          </div>
+          <a href="https://api.whatsapp.com/send?text=Adicional%20de%20insalubridade%20e%20acidente%20de%20trabalho%3A%20o%20que%20a%20lei%20exige%20para%20prote%C3%A7%C3%A3o%20do%20trabalhador%20-%20https%3A//marinaclaudinoadv.com.br/blog/adicional-insalubridade-acidente-de-trabalho.html" target="_blank" rel="noopener noreferrer" class="ed-share-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            <span>Compartilhar</span>
+          </a>
+        </div>
 
-<h2>Como funciona o adicional de insalubridade</h2>
-<p>Nos termos dos artigos 189 a 192 da CLT e da Norma Regulamentadora nº 15 (NR-15) do Ministério do Trabalho e Emprego, são consideradas insalubres as atividades que expoem o trabalhador a agentes físicos, químicos ou biológicos acima dos limites de tolerância estabelecidos em norma.</p>
+          <section class="ed-summary" aria-label="Síntese do artigo">
+            <p class="ed-summary-title">Síntese</p>
+            <ul>
+            <li>O adicional de insalubridade é de 10%, 20% ou 40%, em regra calculado sobre o salário mínimo.</li>
+            <li>Fornecer EPI não afasta, por si só, o adicional: a empresa precisa comprovar que ele era adequado e eficaz.</li>
+            <li>A CAT deve ser emitida até o primeiro dia útil seguinte ao acidente.</li>
+            <li>Quem recebeu benefício acidentário tem estabilidade de 12 meses após a alta.</li>
+            </ul>
+          </section>
+
+          <details class="ed-toc" open>
+            <summary class="ed-toc-title">Neste artigo</summary>
+            <ol>
+              <li><a href="#como-funciona-o-adicional-de-insalubridade">Como funciona o adicional de insalubridade</a></li>
+              <li><a href="#o-uso-de-epi-elimina-automaticamente-o-adicional">O uso de EPI elimina automaticamente o adicional?</a></li>
+              <li><a href="#acidente-de-trabalho-cat-e-doencas-ocupacionais">Acidente de trabalho, CAT e doenças ocupacionais</a></li>
+              <li><a href="#estabilidade-de-12-meses-apos-o-retorno">Estabilidade de 12 meses após o retorno</a></li>
+              <li><a href="#perguntas-frequentes">Perguntas frequentes</a></li>
+            </ol>
+          </details>
+
+        <div class="ed-body">
+<p>Em setores muito presentes na economia de Vilhena, do Cone Sul e de Rondônia, como agronegócio, agroindústria, transporte, construção civil, saúde e serviços, a exposição a agentes nocivos e o risco de acidentes fazem parte da rotina de milhares de trabalhadores. Conhecer os critérios legais ajuda tanto na prevenção quanto na correta aplicação dos direitos previstos na CLT e na legislação previdenciária.</p>
+
+<h2 id="como-funciona-o-adicional-de-insalubridade">Como funciona o adicional de insalubridade</h2>
+<p>Nos termos dos artigos 189 a 192 da CLT e da Norma Regulamentadora nº 15 (NR-15) do Ministério do Trabalho e Emprego, são consideradas insalubres as atividades que expõem o trabalhador a agentes físicos, químicos ou biológicos acima dos limites de tolerância estabelecidos em norma.</p>
 <ul>
   <li><strong>Grau mínimo:</strong> adicional de 10%.</li>
   <li><strong>Grau médio:</strong> adicional de 20%.</li>
@@ -113,93 +973,222 @@
 </ul>
 <p>Em regra, a base de cálculo adotada é o salário mínimo nacional, salvo disposição mais favorável prevista em norma coletiva ou lei específica da categoria. A caracterização técnica da insalubridade exige avaliação pericial realizada por médico do trabalho ou engenheiro de segurança do trabalho (art. 195 da CLT).</p>
 
-<h2>O uso de EPI elimina automáticamente o adicional?</h2>
-<p>Nao necessariamente. Segundo a Súmula 289 do Tribunal Superior do Trabalho (TST), o simples fornecimento do equipamento de proteção individual (EPI) não afasta, por si só, o pagamento do adicional. O empregador precisa comprovar que o equipamento era adequado ao risco, possuía Certificado de Aprovacao válido, foi entregue com orientação de uso e teve fiscalização efetiva para neutralizar ou reduzir a exposição aos limites seguros.</p>
+<h2 id="o-uso-de-epi-elimina-automaticamente-o-adicional">O uso de EPI elimina automaticamente o adicional?</h2>
+<p>Não necessariamente. Segundo a Súmula 289 do Tribunal Superior do Trabalho (TST), o simples fornecimento do equipamento de proteção individual (EPI) não afasta, por si só, o pagamento do adicional. O empregador precisa comprovar que o equipamento era adequado ao risco, possuía Certificado de Aprovação válido, foi entregue com orientação de uso e teve fiscalização efetiva para neutralizar ou reduzir a exposição aos limites seguros.</p>
 
-<h2>Acidente de trabalho, CAT e doenças ocupacionais</h2>
+<h2 id="acidente-de-trabalho-cat-e-doencas-ocupacionais">Acidente de trabalho, CAT e doenças ocupacionais</h2>
 <p>A Lei 8.213/91 define o acidente de trabalho como aquele que ocorre pelo exercício do trabalho, provocando lesão corporal ou perturbação funcional que cause perda ou redução da capacidade laborativa. As doenças profissionais e do trabalho (como LER/DORT ou quadros agravados pelas condições laborais, quando demonstrado o nexo técnico) também são equiparadas a acidente de trabalho pelo artigo 20 da mesma lei.</p>
 <ul>
-  <li><strong>Emissão da CAT:</strong> a empresa deve comunicar o acidente a Previdência Social até o primeiro dia útil seguinte ao da ocorrência (e imédiatamente em caso de óbito). Na omissão da empresa, o próprio trabalhador, seus dependentes, o sindicato ou o médico podem registrar a CAT.</li>
-  <li><strong>Auxílio por incapacidade temporária acidentário (B-91):</strong> quando o afastamento ultrapassa 15 dias e ha reconhecimento do vinculo com o trabalho pelo INSS, o trabalhador recebe o benefício acidentário e a empresa mantem os depósitos do FGTS durante o afastamento (Lei 8.036/90, art. 15, parágrafo 5º).</li>
+  <li><strong>Emissão da CAT:</strong> a empresa deve comunicar o acidente à Previdência Social até o primeiro dia útil seguinte ao da ocorrência (e imediatamente em caso de óbito). Na omissão da empresa, o próprio trabalhador, seus dependentes, o sindicato ou o médico podem registrar a CAT.</li>
+  <li><strong>Auxílio por incapacidade temporária acidentário (B-91):</strong> quando o afastamento ultrapassa 15 dias e há reconhecimento do vínculo com o trabalho pelo INSS, o trabalhador recebe o benefício acidentário e a empresa mantém os depósitos do FGTS durante o afastamento (Lei 8.036/90, art. 15, parágrafo 5º).</li>
 </ul>
 
-<h2>Estabilidade de 12 meses após o retorno</h2>
-<p>De acordo com o artigo 118 da Lei 8.213/91 e a Súmula 378 do TST, o trabalhador que recebeu auxílio-doenca acidentário (B-91) tem direito a manutencao do contrato de trabalho na empresa pelo prazo mínimo de 12 meses após a cessação do benefício previdenciário, sendo vedada a dispensa sem justa causa nesse período.</p>
+
+<aside class="wa-cta-box" aria-label="Canal de atendimento informativo">
+  <div class="wa-cta-content">
+    <p class="wa-cta-kicker">Atendimento em Vilhena/RO e online no Brasil</p>
+    <h3 class="wa-cta-title">Ficou com dúvida sobre como essa regra se aplica ao seu caso?</h3>
+    <p class="wa-cta-text">Envie uma mensagem para conversar com a equipe sobre a documentação necessária e os caminhos possíveis.</p>
+  </div>
+  <a href="https://wa.me/556999217591?text=Ol%C3%A1%2C%20Marina%21%20Li%20o%20artigo%20%22Adicional%20de%20insalubridade%20e%20acidente%20de%20trabalho%3A%20o%20que%20a%20lei%20exige%20para%20prote%C3%A7%C3%A3o%20do%20trabalhador%22%20no%20seu%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span>Falar pelo WhatsApp</span>
+  </a>
+</aside>
+<h2 id="estabilidade-de-12-meses-apos-o-retorno">Estabilidade de 12 meses após o retorno</h2>
+<p>De acordo com o artigo 118 da Lei 8.213/91 e a Súmula 378 do TST, o trabalhador que recebeu auxílio-doença acidentário (B-91) tem direito a manutenção do contrato de trabalho na empresa pelo prazo mínimo de 12 meses após a cessação do benefício previdenciário, sendo vedada a dispensa sem justa causa nesse período.</p>
 
 <div class="article-callout">
-  <p><strong>Prevencao e segurança jurídica:</strong> para empresas, manter PGR, PCMSO, LTCAT e fichas de EPI atualizadas reduz riscos de acidentes e de passivos trabalhistas perante o TRT da 14ª Região. Para trabalhadores, guardar laudos médicos, exames, receitas e registros de entrega de EPI é essencial para uma análise técnica precisa.</p>
+  <p><strong>Prevenção e segurança jurídica:</strong> para empresas, manter PGR, PCMSO, LTCAT e fichas de EPI atualizadas reduz riscos de acidentes e de passivos trabalhistas perante o TRT da 14ª Região. Para trabalhadores, guardar laudos médicos, exames, receitas e registros de entrega de EPI é essencial para uma análise técnica precisa.</p>
 </div>
-      </div>
 
-      <div class="article-author-box">
-        <h3>Sobre a autora: Marina Claudino Alcantara (OAB/RO 11.938)</h3>
-        <p>
-          Advogada com atuação desde fevereiro de 2022 em Direito do Trabalho, Previdenciário (INSS) e Civil.
-          Bacharel em Direito pela AVEC (Vilhena/RO) e pós-graduada em Direito e Processo do Trabalho pela PUC-RS.
-          Atendimento presencial em Vilhena e Cone Sul de Rondônia (TRT-14) e 100% online em todo o Brasil.
+          <section aria-labelledby="perguntas-frequentes">
+            <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+            <div class="ed-faq-item">
+              <h3 id="recebo-epi-ainda-posso-ter-direito-ao-adicional">Recebo EPI. Ainda posso ter direito ao adicional?</h3>
+              <p>Pode ter. O empregador precisa comprovar que o equipamento era adequado ao risco, tinha Certificado de Aprovação válido e que seu uso era orientado e fiscalizado.</p>
+            </div>
+            <div class="ed-faq-item">
+              <h3 id="quem-define-o-grau-de-insalubridade">Quem define o grau de insalubridade?</h3>
+              <p>A caracterização exige perícia feita por médico do trabalho ou engenheiro de segurança do trabalho, conforme o art. 195 da CLT.</p>
+            </div>
+            <div class="ed-faq-item">
+              <h3 id="quem-pode-emitir-a-cat-se-a-empresa-nao-emitir">Quem pode emitir a CAT se a empresa não emitir?</h3>
+              <p>O próprio trabalhador, seus dependentes, o sindicato ou o médico podem registrar a comunicação.</p>
+            </div>
+          </section>
+
+          <section class="ed-sources" aria-labelledby="fontes">
+            <h2 id="fontes">Fontes</h2>
+            <ul>
+              <li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm" target="_blank" rel="noopener noreferrer">CLT, arts. 189 a 195</a></li>
+              <li>Norma Regulamentadora nº 15 (NR-15)</li>
+              <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm" target="_blank" rel="noopener noreferrer">Lei 8.213/1991, arts. 20 e 118</a></li>
+              <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm" target="_blank" rel="noopener noreferrer">Lei 8.036/1990, art. 15</a></li>
+              <li>Súmulas 289 e 378 do TST</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="wa-cta-box" aria-label="Contato para dúvidas jurídicas">
+          <div class="wa-cta-content">
+            <p class="wa-cta-kicker">Orientação jurídica individualizada</p>
+            <h3 class="wa-cta-title">Dúvida sobre o seu caso?</h3>
+            <p class="wa-cta-text">Fale pelo WhatsApp com Marina Claudino (OAB/RO 11.938). Atendimento presencial em Vilhena/RO e 100% online em todo o Brasil.</p>
+          </div>
+          <a href="https://wa.me/556999217591?text=Ol%C3%A1%2C%20Marina%21%20Li%20o%20artigo%20%22Adicional%20de%20insalubridade%20e%20acidente%20de%20trabalho%3A%20o%20que%20a%20lei%20exige%20para%20prote%C3%A7%C3%A3o%20do%20trabalhador%22%20no%20seu%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            <span>Falar pelo WhatsApp</span>
+          </a>
+        </aside>
+
+        <p class="ed-disclaimer">
+          Este conteúdo tem caráter exclusivamente informativo e não substitui a análise jurídica individualizada do seu caso.
+          Publicação em conformidade com o Provimento 205/2021 da OAB. Publicado em 15 de dezembro de 2026.
         </p>
-        <div>
-          <a href="../#contato" class="btn-primary-gold" style="padding:0.75rem 1.5rem; font-size:0.9375rem;">
-            Falar com o escritório <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+
+        <section class="ed-author-card" aria-label="Sobre a autora">
+          <img src="../assets/marina-real.jpg" alt="Marina Claudino Alcantara" class="ed-author-avatar" width="68" height="68" loading="lazy" />
+          <div>
+            <div class="ed-author-label">Sobre a autora</div>
+            <h3>Marina Claudino Alcantara · OAB/RO 11.938</h3>
+            <p>
+              Advogada atuante desde fevereiro de 2022 em Direito do Trabalho (empregados e empresas),
+              Direito Previdenciário (INSS) e Direito Civil. Bacharel em Direito pela AVEC (Vilhena/RO)
+              e pós-graduada em Direito e Processo do Trabalho pela PUC-RS. Atendimento presencial em
+              Vilhena/RO e Cone Sul (TRT-14) e 100% online em todo o Brasil.
+            </p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <section class="ed-related" aria-label="Artigos relacionados">
+      <h2>Leia também</h2>
+      <div class="ed-related-grid">
+        <a href="./assalto-trabalho-responsabilidade-empresa.html" class="ed-related-card">
+          <span class="ed-related-cat">Direito do Trabalho</span>
+          <h3>Assalto à mão armada no trabalho: quando a empresa responde pelo ferimento do empregado?</h3>
+          <span class="ed-related-link">Ler artigo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a href="./escala-5x2-ec-141-2026.html" class="ed-related-card">
+          <span class="ed-related-cat">Direito do Trabalho</span>
+          <h3>Escala 5x2 e a Emenda Constitucional 141/2026: o que muda na jornada de trabalho</h3>
+          <span class="ed-related-link">Ler artigo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a href="./direitos-da-gestante-no-trabalho.html" class="ed-related-card">
+          <span class="ed-related-cat">Gestantes</span>
+          <h3>Direitos da gestante no trabalho: estabilidade, afastamento de insalubridade e licença</h3>
+          <span class="ed-related-link">Ler artigo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </section>
+    </div>
+    <aside class="ed-side" aria-label="Sumário e contato">
+        <nav class="ed-side-toc" aria-label="Sumário do artigo">
+          <p class="ed-side-label">Neste artigo <span id="read-pct">0% lido</span></p>
+          <ol>
+              <li><a href="#como-funciona-o-adicional-de-insalubridade">Como funciona o adicional de insalubridade</a></li>
+              <li><a href="#o-uso-de-epi-elimina-automaticamente-o-adicional">O uso de EPI elimina automaticamente o adicional?</a></li>
+              <li><a href="#acidente-de-trabalho-cat-e-doencas-ocupacionais">Acidente de trabalho, CAT e doenças ocupacionais</a></li>
+              <li><a href="#estabilidade-de-12-meses-apos-o-retorno">Estabilidade de 12 meses após o retorno</a></li>
+              <li><a href="#perguntas-frequentes">Perguntas frequentes</a></li>
+          </ol>
+        </nav>
+        <div class="ed-side-wa">
+          <p>Ficou com dúvida sobre o seu caso?</p>
+          <a href="https://wa.me/556999217591?text=Ol%C3%A1%2C%20Marina%21%20Li%20o%20artigo%20%22Adicional%20de%20insalubridade%20e%20acidente%20de%20trabalho%3A%20o%20que%20a%20lei%20exige%20para%20prote%C3%A7%C3%A3o%20do%20trabalhador%22%20no%20seu%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            <span>Falar pelo WhatsApp</span>
           </a>
         </div>
-      </div>
-
-      <p class="article-disclaimer">
-        Aviso legal: este artigo possui finalidade exclusivamente informativa e educativa, em conformidade com o
-        Provimento 205/2021 da OAB. As informações aqui apresentadas não substituem consulta jurídica individualizada
-        e não representam promessa ou garantia de resultado.
-      </p>
-    </article>
+    </aside>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="pattern-grid" aria-hidden="true"></div>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">Marina <span class="text-gold">Claudino</span></div>
-          <p class="footer-desc">
-            Marina Claudino Alcantara: advocacia trabalhista, previdenciária e cível. Atendimento presencial em Vilhena/RO e 100% online em todo o Brasil.
-          </p>
-          <div class="text-gold" style="font-size:0.875rem;">OAB/RO 11.938</div>
-        </div>
-        <div>
-          <div class="footer-heading">Navegação</div>
-          <ul class="footer-list">
-            <li><a href="../#sobre">Sobre</a></li>
-            <li><a href="../#areas">Áreas</a></li>
-            <li><a href="../#empresas">Empresas</a></li>
-            <li><a href="../blog/">Blog</a></li>
-            <li><a href="../#faq">FAQ</a></li>
-            <li><a href="../#contato">Contato</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="footer-heading">Contato</div>
-          <ul class="footer-list">
-            <li><a href="https://wa.me/556999217591" target="_blank" rel="noopener noreferrer">(69) 9921-7591</a></li>
-            <li><a href="mailto:marinaclaudinoadv@gmail.com">marinaclaudinoadv@gmail.com</a></li>
-            <li>Vilhena/RO, Cone Sul e Brasil</li>
-          </ul>
-        </div>
+  <footer class="ed-footer">
+    <div class="ed-footer-inner">
+      <div>
+        <div class="ed-footer-brand">Marina Claudino <span>· Advocacia</span></div>
+        <p style="margin:0 0 0.5rem;">Advocacia trabalhista, previdenciária e cível. Atendimento presencial em Vilhena/RO e 100% online em todo o Brasil.</p>
+        <div style="color:var(--bronze); font-weight:600;">OAB/RO 11.938</div>
       </div>
-      <div class="footer-bottom">
-        <div>© <span id="footer-year">2026</span> Marina Claudino Alcantara. Todos os direitos reservados.</div>
-        <div>Conteúdo informativo nos termos do Provimento 205/2021 da OAB. Não configura consultoria jurídica individualizada.</div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="../">Início</a></li>
+          <li><a href="./">Blog Jurídico</a></li>
+          <li><a href="../#areas">Áreas de Atuação</a></li>
+          <li><a href="../#sobre">Sobre</a></li>
+          <li><a href="../#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/556999217591" target="_blank" rel="noopener noreferrer">WhatsApp: (69) 9921-7591</a></li>
+          <li><a href="mailto:marinaclaudinoadv@gmail.com">marinaclaudinoadv@gmail.com</a></li>
+          <li>Vilhena/RO · Atendimento online no Brasil</li>
+          <li><a href="https://marinaclaudinoadv.com.br/">marinaclaudinoadv.com.br</a></li>
+        </ul>
       </div>
     </div>
+    <div class="ed-footer-bottom">
+      <span>© <span id="ed-year">2026</span> Marina Claudino Alcantara. Todos os direitos reservados.</span>
+      <span>Este portal é informativo e não possui vínculo com o INSS ou órgãos governamentais.</span>
+    </div>
   </footer>
-  <a
-    href="https://wa.me/556999217591?text=Ol%C3%A1%20Marina%2C%20gostaria%20de%20uma%20consulta."
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Falar no WhatsApp"
-    class="wa-float"
-  >
-    <span class="wa-ping" aria-hidden="true"></span>
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+
+  <a href="https://wa.me/556999217591?text=Ol%C3%A1%2C%20Marina%21%20Li%20o%20artigo%20%22Adicional%20de%20insalubridade%20e%20acidente%20de%20trabalho%3A%20o%20que%20a%20lei%20exige%20para%20prote%C3%A7%C3%A3o%20do%20trabalhador%22%20no%20seu%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener noreferrer" class="ed-wa-float" aria-label="Falar pelo WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span>WhatsApp</span>
   </a>
-  <script src="../script.js"></script>
+
+  <div class="ed-cookie-bar" id="ed-cookie-bar" role="dialog" aria-label="Aviso de privacidade e cookies">
+    <span>Usamos cookies essenciais apenas para melhorar sua experiência de leitura neste portal informativo.</span>
+    <button type="button" class="ed-cookie-btn" id="ed-cookie-ok">Entendi</button>
+  </div>
+
+  <script>
+    (function () {
+      // Barra de andamento, porcentagem lida e topico atual do sumario
+      var bar = document.getElementById('read-progress');
+      var pctEl = document.getElementById('read-pct');
+      var art = document.getElementById('artigo');
+      var links = [].slice.call(document.querySelectorAll('.ed-side-toc a'));
+      var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      function update() {
+        var box = art.getBoundingClientRect();
+        var total = box.height - window.innerHeight * 0.6;
+        var pct = Math.max(0, Math.min(100, total > 0 ? (-box.top / total) * 100 : 0));
+        bar.style.width = pct.toFixed(2) + '%';
+        if (pctEl) pctEl.textContent = Math.round(pct) + '% lido';
+        var current = -1;
+        heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) current = i; });
+        links.forEach(function (a, i) {
+          a.classList.toggle('is-active', i === current);
+          if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+      var yr = document.getElementById('ed-year');
+      if (yr) yr.textContent = String(new Date().getFullYear());
+      var cBar = document.getElementById('ed-cookie-bar');
+      var cBtn = document.getElementById('ed-cookie-ok');
+      try {
+        if (cBar && !localStorage.getItem('mc_cookie_ok')) {
+          cBar.classList.add('show');
+        }
+        if (cBtn && cBar) {
+          cBtn.addEventListener('click', function () {
+            localStorage.setItem('mc_cookie_ok', '1');
+            cBar.classList.remove('show');
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
