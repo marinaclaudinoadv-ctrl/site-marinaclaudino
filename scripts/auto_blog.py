@@ -765,7 +765,7 @@ Devolva apenas este JSON:
 {{
   "publicavel": true ou false (false se a notícia não tratar de uma questão jurídica útil ao leitor),
   "category": "uma destas, conforme o assunto central da notícia: {' | '.join(CATEGORIES)}",
-  "title": "título claro de 50 a 90 caracteres, sem sensacionalismo",
+  "title": "título claro de 50 a 90 caracteres, sem sensacionalismo, com maiúscula só na primeira palavra e em nomes próprios",
   "slug": "slug-sem-acentos",
   "excerpt": "subtítulo de 140 a 210 caracteres",
   "meta_title": "até 60 caracteres, terminando em | Marina Claudino",
