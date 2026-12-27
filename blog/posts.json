@@ -1,8 +1,28 @@
 {
   "site": "https://marinaclaudinoadv.com.br",
   "author": "Marina Claudino (OAB/RO 11.938)",
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "posts": [
+    {
+      "slug": "salario-maternidade-pagar-inss-durante-a-licenca",
+      "url": "https://marinaclaudinoadv.com.br/blog/salario-maternidade-pagar-inss-durante-a-licenca.html",
+      "title": "Salário-maternidade: pagar o INSS durante a licença não prova que a mãe trabalhou",
+      "excerpt": "Autônoma perdeu o benefício porque continuou contribuindo após o parto, e a decisão foi revista. Entenda o que a lei exige, quais provas guardar e onde a tese vale.",
+      "category": "Direito Previdenciário",
+      "datePublished": "2026-12-27",
+      "dateDisplay": "27 de dezembro de 2026",
+      "readTime": "7 min de leitura",
+      "keywords": [
+        "salário-maternidade autônoma",
+        "salário-maternidade MEI",
+        "contribuinte individual salário-maternidade",
+        "salário-maternidade negado",
+        "pagar INSS durante a licença-maternidade",
+        "INSS negou salário-maternidade"
+      ],
+      "source_url": "https://www.migalhas.com.br/quentes/470463/trf-4-contribuicao-individual-ao-inss-nao-afasta-salario-maternidade",
+      "source_title": "TRF-4: Contribuição individual ao INSS não afasta salário-maternidade"
+    },
     {
       "slug": "inss-negou-meu-auxilio-doenca-o-que-fazer-e-quais-sao-os-prazos",
       "url": "https://marinaclaudinoadv.com.br/blog/inss-negou-meu-auxilio-doenca-o-que-fazer-e-quais-sao-os-prazos.html",
